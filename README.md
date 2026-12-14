@@ -28,8 +28,15 @@ python3 -m http.server 8000
 
 ## Deploy
 
-Copy these files to the root of a Codeberg Pages repository so the site is
-served as-is. There is nothing to compile.
+Codeberg Pages serves the **`pages` branch** of the `pages` repository
+(not `main`) at `https://voctl.codeberg.page/`. This repo keeps the site
+on both `main` and `pages`; after committing on `main`, publish with:
+
+```sh
+git push origin main:pages
+```
+
+There is nothing to compile — the files at the branch root are served as-is.
 
 ## Editing
 
