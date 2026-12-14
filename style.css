@@ -129,10 +129,6 @@ main {
 .group p:last-child {
   margin-bottom: 0;
 }
-.welcome-text {
-  font-size: 12px;
-  line-height: 1.5;
-}
 .about-images {
   text-align: center;
   margin: 10px 0 6px;
