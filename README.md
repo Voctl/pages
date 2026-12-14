@@ -1,0 +1,56 @@
+# Denis' New Old Website
+
+Personal website of **Denis Gulmammadov** — a static recreation, in plain
+HTML/CSS/JS, of the kind of site built with the Avalonia Classic theme:
+dark teal desktop, one big raised gray window, a narrow blue title bar,
+group boxes, a tabbed "terminal", tree views and a ListView of projects.
+
+No frameworks, no build step, no backend.
+
+## Files
+
+| File         | What it is                                            |
+|--------------|-------------------------------------------------------|
+| `index.html` | The whole page (semantic HTML)                        |
+| `style.css`  | All Windows 9x styling (bevels via borders/inset shadows) |
+| `script.js`  | Tab switching + tree expand/collapse (vanilla JS)     |
+| `favicon.svg`| 32×32 classic window icon                             |
+| `README.md`  | This file                                             |
+
+## Run locally
+
+Either open `index.html` in a browser, or serve the folder:
+
+```sh
+python3 -m http.server 8000
+# then visit http://localhost:8000/
+```
+
+## Deploy
+
+Copy these files to the root of a Codeberg Pages repository so the site is
+served as-is. There is nothing to compile.
+
+## Editing
+
+- **Last updated date** — in the footer of `index.html`, edit the
+  `<time>` element's text and its `datetime` attribute by hand.
+- **Add a project** — copy an `<li>` in the *My Projects* ListView, change
+  the link, name, description (`title` holds the tooltip text) and the
+  little inline SVG pixel icon. Add a matching link in the terminal tabs
+  (`whoami` → Current projects, and `netstat -rn` → Projects).
+- **whoami / uname -a content** — plain `<li>`s in the tree views; branches
+  with a `+`/`-` toggle button expand and collapse.
+
+## Notes
+
+- Design inspiration: Crystal's website source
+  (https://codeberg.org/crystaltrd/pages), an Avalonia Classic app.
+  Layout and control styling follow that original; all text, icons and
+  links here are Denis's own. No personal data, images, PGP keys or
+  donation links were carried over.
+- The *Webrings / Internet* box deliberately claims no webring membership.
+  Its badges link only to real public profiles (GitHub, GitLab) and
+  Void Linux. Add a real webring badge there only when actually joined.
+
+© Denis Gulmammadov

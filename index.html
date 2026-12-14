@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Denis Gulmammadov — software developer interested in systems programming, compilers, operating systems, efficient computing and free software.">
+  <title>Denis' New Old Website</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="window">
+
+    <!-- Narrow blue title bar, as in the Avalonia Classic original (15px). -->
+    <div class="titlebar-frame" aria-hidden="true"><div class="titlebar"></div></div>
+
+    <header class="site-header">
+      <h1>Denis' New Old Website</h1>
+      <p class="tagline">Building software close to the machine.</p>
+    </header>
+
+    <main>
+      <!-- ============================================================ Welcome -->
+      <fieldset class="group">
+        <legend>Welcome to my website</legend>
+        <p class="welcome-text">
+          Hi! I'm Denis, a software developer interested in systems programming, compilers,
+          operating systems, efficient computing and free software. This is my little corner
+          of the internet.
+        </p>
+        <p>
+          I build compilers, operating systems and small systems tools — mostly in
+          <strong>C11</strong> and <strong>Python</strong> on Linux, close to the hardware
+          and with free software in mind.
+        </p>
+      </fieldset>
+
+      <!-- ============================================================ Terminal -->
+      <fieldset class="group">
+        <legend>[denis@void: ~]</legend>
+
+        <div class="tabs">
+          <div class="tablist" role="tablist" aria-label="Terminal commands">
+            <button type="button" class="tab" role="tab" id="tab-whoami"
+                    aria-controls="panel-whoami" aria-selected="true">whoami</button>
+            <button type="button" class="tab" role="tab" id="tab-uname"
+                    aria-controls="panel-uname" aria-selected="false" tabindex="-1">uname -a</button>
+            <button type="button" class="tab" role="tab" id="tab-netstat"
+                    aria-controls="panel-netstat" aria-selected="false" tabindex="-1">netstat -rn</button>
+            <button type="button" class="tab" role="tab" id="tab-ping"
+                    aria-controls="panel-ping" aria-selected="false" tabindex="-1">ping</button>
+          </div>
+
+          <!-- whoami -->
+          <section class="tabpanel" role="tabpanel" id="panel-whoami"
+                   aria-labelledby="tab-whoami" tabindex="0">
+            <div class="treeview">
+              <ul class="tree" role="tree" aria-label="whoami output">
+                <li role="treeitem" aria-expanded="true">
+                  <span class="tree-row">
+                    <button type="button" class="tree-toggle" aria-label="Collapse Denis Gulmammadov">-</button><span class="tree-label"><strong>Denis Gulmammadov</strong></span>
+                  </span>
+                  <ul role="group">
+                    <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><strong>Name:</strong> Denis Gulmammadov</span></li>
+                    <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><strong>Role:</strong> Software Developer</span></li>
+                    <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><strong>Focus:</strong> Systems Programming</span></li>
+                    <li role="treeitem" aria-expanded="true">
+                      <span class="tree-row">
+                        <button type="button" class="tree-toggle" aria-label="Collapse Interests">-</button><span class="tree-label"><strong>Interests</strong></span>
+                      </span>
+                      <ul role="group">
+                        <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Compilers</span></li>
+                        <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Operating Systems</span></li>
+                        <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">AI Systems</span></li>
+                        <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Mathematics</span></li>
+                        <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Free Software</span></li>
+                      </ul>
+                    </li>
+                    <li role="treeitem" aria-expanded="true">
+                      <span class="tree-row">
+                        <button type="button" class="tree-toggle" aria-label="Collapse Languages and technologies">-</button><span class="tree-label"><strong>Languages and technologies</strong></span>
+                      </span>
+                      <ul role="group">
+                        <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">C11</span></li>
+                        <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Python</span></li>
+                        <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Linux</span></li>
+                        <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Git</span></li>
+                      </ul>
+                    </li>
+                    <li role="treeitem" aria-expanded="true">
+                      <span class="tree-row">
+                        <button type="button" class="tree-toggle" aria-label="Collapse Current projects">-</button><span class="tree-label"><strong>Current projects</strong></span>
+                      </span>
+                      <ul role="group">
+                        <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><a href="https://github.com/Voctl/sym" target="_blank" rel="noopener">sym</a></span></li>
+                        <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><a href="https://github.com/Voctl/Khazar" target="_blank" rel="noopener">Khazar</a></span></li>
+                        <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><a href="https://github.com/Voctl/rsearch" target="_blank" rel="noopener">rsearch</a></span></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- uname -a -->
+          <section class="tabpanel" role="tabpanel" id="panel-uname"
+                   aria-labelledby="tab-uname" tabindex="0" hidden>
+            <div class="treeview">
+              <ul class="tree" role="tree" aria-label="uname output">
+                <li role="treeitem" aria-expanded="true">
+                  <span class="tree-row">
+                    <button type="button" class="tree-toggle" aria-label="Collapse denis@void">-</button><span class="tree-label"><strong>denis@void</strong></span>
+                  </span>
+                  <ul role="group">
+                    <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><strong>Operating System:</strong> Void Linux</span></li>
+                    <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><strong>Architecture:</strong> x86_64</span></li>
+                    <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><strong>Display server:</strong> X11</span></li>
+                    <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><strong>Window manager:</strong> i3</span></li>
+                    <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><strong>CPU:</strong> Intel Core i7-10510U</span></li>
+                    <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><strong>GPU:</strong> Intel UHD Graphics</span></li>
+                    <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><strong>Memory:</strong> 16 GB RAM</span></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- netstat -rn -->
+          <section class="tabpanel" role="tabpanel" id="panel-netstat"
+                   aria-labelledby="tab-netstat" tabindex="0" hidden>
+            <p class="tab-intro">Routes to my projects and public developer profiles:</p>
+            <div class="treeview">
+              <ul class="tree" role="tree" aria-label="netstat output">
+                <li role="treeitem" aria-expanded="true">
+                  <span class="tree-row">
+                    <button type="button" class="tree-toggle" aria-label="Collapse Projects">-</button><span class="tree-label"><strong>Projects</strong></span>
+                  </span>
+                  <ul role="group">
+                    <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><a href="https://github.com/Voctl/sym" target="_blank" rel="noopener">sym</a> — github.com/Voctl/sym</span></li>
+                    <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><a href="https://github.com/Voctl/Khazar" target="_blank" rel="noopener">Khazar</a> — github.com/Voctl/Khazar</span></li>
+                    <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><a href="https://github.com/Voctl/rsearch" target="_blank" rel="noopener">rsearch</a> — github.com/Voctl/rsearch</span></li>
+                  </ul>
+                </li>
+                <li role="treeitem" aria-expanded="true">
+                  <span class="tree-row">
+                    <button type="button" class="tree-toggle" aria-label="Collapse Developer profiles">-</button><span class="tree-label"><strong>Developer profiles</strong></span>
+                  </span>
+                  <ul role="group">
+                    <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><a href="https://github.com/Voctl" target="_blank" rel="noopener">GitHub</a> — github.com/Voctl</span></li>
+                    <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><a href="https://gitlab.com/denisgulmd" target="_blank" rel="noopener">GitLab</a> — gitlab.com/denisgulmd</span></li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <!-- ping -->
+          <section class="tabpanel" role="tabpanel" id="panel-ping"
+                   aria-labelledby="tab-ping" tabindex="0" hidden>
+            <p class="tab-intro">Find me on public developer profiles:</p>
+            <div class="treeview">
+              <ul class="tree" role="tree" aria-label="ping output">
+                <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><strong>GitHub:</strong> <a href="https://github.com/Voctl" target="_blank" rel="noopener">https://github.com/Voctl</a></span></li>
+                <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><strong>GitLab:</strong> <a href="https://gitlab.com/denisgulmd" target="_blank" rel="noopener">https://gitlab.com/denisgulmd</a></span></li>
+              </ul>
+            </div>
+          </section>
+
+        </div>
+      </fieldset>
+
+      <!-- ============================================================ Projects -->
+      <fieldset class="group">
+        <legend>My Projects</legend>
+        <ul class="listview" aria-label="My projects">
+          <li>
+            <a class="project" href="https://github.com/Voctl/sym" target="_blank" rel="noopener"
+               title="An experimental C11 programming language and compiler."
+               aria-label="sym — An experimental C11 programming language and compiler. (opens in a new tab)">
+              <svg class="project-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                <rect x="5" y="3" width="22" height="26" fill="#ffffff" stroke="#000000"/>
+                <rect x="6" y="4" width="20" height="3" fill="#000080"/>
+                <rect x="10" y="9" width="12" height="3" fill="#000000"/>
+                <rect x="10" y="12" width="4" height="2" fill="#000000"/>
+                <rect x="13" y="14" width="4" height="2" fill="#000000"/>
+                <rect x="14" y="16" width="5" height="2" fill="#000000"/>
+                <rect x="13" y="18" width="4" height="2" fill="#000000"/>
+                <rect x="10" y="20" width="4" height="2" fill="#000000"/>
+                <rect x="10" y="22" width="12" height="3" fill="#000000"/>
+              </svg>
+              <span class="project-name">sym</span>
+              <span class="project-desc">An experimental C11 programming language and compiler.</span>
+              <span class="project-url">github.com/Voctl/sym</span>
+            </a>
+          </li>
+          <li>
+            <a class="project" href="https://github.com/Voctl/Khazar" target="_blank" rel="noopener"
+               title="An experimental x86_64 operating system."
+               aria-label="Khazar — An experimental x86_64 operating system. (opens in a new tab)">
+              <svg class="project-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                <rect x="3" y="4" width="26" height="21" fill="#c0c0c0" stroke="#000000"/>
+                <rect x="6" y="7" width="20" height="15" fill="#007a79"/>
+                <rect x="9" y="10" width="2" height="2" fill="#ffffff"/>
+                <rect x="11" y="12" width="2" height="2" fill="#ffffff"/>
+                <rect x="9" y="14" width="2" height="2" fill="#ffffff"/>
+                <rect x="14" y="16" width="6" height="2" fill="#ffffff"/>
+                <rect x="14" y="25" width="4" height="3" fill="#000000"/>
+                <rect x="9" y="28" width="14" height="2" fill="#000000"/>
+              </svg>
+              <span class="project-name">Khazar</span>
+              <span class="project-desc">An experimental x86_64 operating system.</span>
+              <span class="project-url">github.com/Voctl/Khazar</span>
+            </a>
+          </li>
+          <li>
+            <a class="project" href="https://github.com/Voctl/rsearch" target="_blank" rel="noopener"
+               title="CPU-based quantized LLM inference experiments and performance benchmarking."
+               aria-label="rsearch — CPU-based quantized LLM inference experiments and performance benchmarking. (opens in a new tab)">
+              <svg class="project-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
+                <rect x="4" y="3" width="17" height="26" fill="#ffffff" stroke="#000000"/>
+                <rect x="7" y="7" width="11" height="2" fill="#007a79"/>
+                <rect x="7" y="11" width="11" height="2" fill="#808080"/>
+                <rect x="7" y="15" width="8" height="2" fill="#808080"/>
+                <rect x="7" y="19" width="10" height="2" fill="#808080"/>
+                <rect x="7" y="23" width="6" height="2" fill="#808080"/>
+                <!-- magnifying glass, drawn from pixels -->
+                <rect x="17" y="10" width="8" height="2" fill="#000000"/>
+                <rect x="16" y="12" width="2" height="4" fill="#000000"/>
+                <rect x="24" y="12" width="2" height="4" fill="#000000"/>
+                <rect x="17" y="16" width="8" height="2" fill="#000000"/>
+                <rect x="24" y="18" width="2" height="3" fill="#000000"/>
+                <rect x="26" y="21" width="2" height="3" fill="#000000"/>
+                <rect x="28" y="24" width="2" height="3" fill="#000000"/>
+              </svg>
+              <span class="project-name">rsearch</span>
+              <span class="project-desc">CPU-based quantized LLM inference experiments and performance benchmarking.</span>
+              <span class="project-url">github.com/Voctl/rsearch</span>
+            </a>
+          </li>
+        </ul>
+      </fieldset>
+
+      <!-- ============================================================ Webrings / Internet -->
+      <fieldset class="group">
+        <legend>Webrings / Internet</legend>
+        <p class="webring-note">
+          No webring memberships to list here yet — this site isn't part of a webring.
+          In the meantime, these little buttons point to real places on the web:
+        </p>
+        <div class="badges">
+          <a class="badge badge-github" href="https://github.com/Voctl" target="_blank" rel="noopener"
+             aria-label="Denis Gulmammadov on GitHub (opens in a new tab)">
+            <span class="badge-name">GitHub</span><span class="badge-sub">github.com/Voctl</span>
+          </a>
+          <a class="badge badge-gitlab" href="https://gitlab.com/denisgulmd" target="_blank" rel="noopener"
+             aria-label="Denis Gulmammadov on GitLab (opens in a new tab)">
+            <span class="badge-name">GitLab</span><span class="badge-sub">gitlab.com/denisgulmd</span>
+          </a>
+          <a class="badge badge-void" href="https://voidlinux.org/" target="_blank" rel="noopener"
+             aria-label="Void Linux website (opens in a new tab)">
+            <span class="badge-name">Void Linux</span><span class="badge-sub">voidlinux.org</span>
+          </a>
+        </div>
+      </fieldset>
+    </main>
+
+    <!-- ============================================================ Footer -->
+    <!-- Last updated: edit the <time> text and its datetime attribute manually. -->
+    <footer class="statusbar">
+      <span class="status-cell">Denis Gulmammadov</span>
+      <span class="status-cell">Handcrafted HTML and CSS</span>
+      <span class="status-cell">Hosted on Codeberg Pages</span>
+      <time class="status-cell status-date" datetime="2026-12-14">Last updated: 14 Dec 2026</time>
+    </footer>
+
+  </div>
+</body>
+</html>
