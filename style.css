@@ -4,6 +4,24 @@
  * box-shadows, the same way classic themes layer highlight/shadow greys.
  */
 
+/* Pixelated MS Sans Serif (by "lou", Fontstruct, CC BY-SA 3.0 — see
+   fonts/LICENSE-ms-sans-serif.txt). Self-hosted so the pixel look and
+   metrics are identical on every system, and designed to be used at 11px. */
+@font-face {
+  font-family: "Pixelated MS Sans Serif";
+  src: url("fonts/ms_sans_serif.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixelated MS Sans Serif";
+  src: url("fonts/ms_sans_serif_bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --teal: #007a79;          /* desktop background, as in the original */
   --face: #c0c0c0;          /* classic control face */
@@ -31,9 +49,9 @@ html, body {
 body {
   background: var(--teal);
   color: var(--ink);
-  font-family: Tahoma, Verdana, "Segoe UI", sans-serif;
-  font-size: 12px;
-  line-height: 1.45;
+  font-family: "Pixelated MS Sans Serif", Tahoma, Verdana, sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 /* ------------------------------------------------------------------ window */
@@ -64,7 +82,7 @@ body {
 }
 .titlebar {
   height: 15px;
-  background: linear-gradient(90deg, var(--highlight), var(--highlight-end));
+  background: var(--highlight);
 }
 
 /* ------------------------------------------------------------------ header */
@@ -74,7 +92,7 @@ body {
 }
 .site-header h1 {
   margin: 0;
-  font-family: Tahoma, Verdana, sans-serif;
+  font-family: "Pixelated MS Sans Serif", Tahoma, Verdana, sans-serif;
   font-size: 30px;
   font-weight: 700;
   line-height: 1.2;
@@ -112,7 +130,7 @@ main {
   margin-bottom: 0;
 }
 .welcome-text {
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1.5;
 }
 .about-images {
@@ -243,8 +261,8 @@ main {
   height: 13px;
   margin: 2px 4px 0 0;
   padding: 0;
-  font-family: Tahoma, Verdana, sans-serif;
-  font-size: 10px;
+  font-family: "Pixelated MS Sans Serif", Tahoma, Verdana, sans-serif;
+  font-size: 11px;
   font-weight: 700;
   line-height: 1;
   text-align: center;
@@ -294,6 +312,7 @@ main {
   text-align: center;
   gap: 2px;
   height: 100%;
+  border: 1px solid transparent;
   padding: 8px 10px 10px;
   color: var(--ink);
   text-decoration: none;
@@ -322,9 +341,17 @@ main {
 .project:hover .project-url,
 .project:focus-visible .project-name,
 .project:focus-visible .project-desc,
-.project:focus-visible .project-url {
+.project:focus-visible .project-url,
+.project.selected .project-name,
+.project.selected .project-desc,
+.project.selected .project-url {
   background: var(--highlight);
   color: #ffffff;
+}
+.project:active {
+  border: 1px solid;
+  border-color: var(--shadow) var(--face-white) var(--face-white) var(--shadow);
+  box-shadow: inset 1px 1px var(--dark-shadow), inset -1px -1px var(--face-light);
 }
 .project:active .project-icon {
   transform: translate(1px, 1px);
@@ -378,6 +405,7 @@ main {
   width: auto;
 }
 .badge-netbsd { background: #c1271b; }
+.badge-9front { background: #222222; }
 .badge-github { background: #24292f; }
 .badge-gitlab { background: #c23b22; }
 .badge-void   { background: #478061; }
@@ -415,6 +443,32 @@ main {
   outline-offset: 1px;
 }
 
+/* ------------------------------------------------------- classic scrollbars */
+html {
+  scrollbar-color: var(--face) var(--face-light);
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+::-webkit-scrollbar-track {
+  background: var(--face-light);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--face);
+  border: 1px solid;
+  border-color: var(--face-white) var(--dark-shadow) var(--dark-shadow) var(--face-white);
+  box-shadow: inset 1px 1px var(--face-light), inset -1px -1px var(--shadow);
+}
+::-webkit-scrollbar-thumb:active {
+  border-color: var(--dark-shadow) var(--face-white) var(--face-white) var(--dark-shadow);
+  box-shadow: inset -1px -1px var(--face-light), inset 1px 1px var(--shadow);
+}
+img {
+  max-width: 100%;
+}
+
 /* ---------------------------------------------------------------- responsive */
 @media (max-width: 640px) {
   .window {
@@ -428,10 +482,21 @@ main {
     margin: 5px 2px 10px;
   }
   .tab {
-    padding: 3px 7px 4px;
+    padding: 7px 9px 8px;
+    min-height: 32px;
   }
   .tab[aria-selected="true"] {
-    padding: 4px 9px 7px;
+    padding: 8px 11px 11px;
+  }
+  .tree-toggle {
+    width: 20px;
+    height: 20px;
+    font-size: 14px;
+    line-height: 18px;
+    margin-top: 0;
+  }
+  .tree-spacer {
+    width: 20px;
   }
   .listview > li {
     flex-basis: 100%;

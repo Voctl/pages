@@ -6,6 +6,8 @@
   <meta name="description" content="Denis Gulmammadov — software developer from Azerbaijan working in C on systems programming, operating systems and low-level software. Less abstraction. More understanding.">
   <title>Denis' New Old Website</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" href="fonts/ms_sans_serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ms_sans_serif_bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -113,12 +115,19 @@
                     </li>
                     <li role="treeitem" aria-expanded="true">
                       <span class="tree-row">
-                        <button type="button" class="tree-toggle" aria-label="Collapse Programming languages">-</button><span class="tree-label"><strong>Programming languages</strong></span>
+                        <button type="button" class="tree-toggle" aria-label="Collapse Programming Languages">-</button><span class="tree-label"><strong>Programming Languages</strong></span>
                       </span>
                       <ul role="group">
-                        <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">C</span></li>
-                        <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Assembly</span></li>
-                        <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Nim</span></li>
+                        <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label"><strong>Primary:</strong> C</span></li>
+                        <li role="treeitem" aria-expanded="true">
+                          <span class="tree-row">
+                            <button type="button" class="tree-toggle" aria-label="Collapse Experimenting with">-</button><span class="tree-label"><strong>Experimenting with</strong></span>
+                          </span>
+                          <ul role="group">
+                            <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Assembly</span></li>
+                            <li role="treeitem"><span class="tree-spacer" aria-hidden="true"></span><span class="tree-label">Nim</span></li>
+                          </ul>
+                        </li>
                       </ul>
                     </li>
                     <li role="treeitem" aria-expanded="true">
@@ -210,8 +219,8 @@
         <ul class="listview" aria-label="My projects">
           <li>
             <a class="project" href="https://github.com/Voctl/Khazar" target="_blank" rel="noopener"
-               title="A hobby x86_64 operating system written from scratch in C and Assembly. Features include long mode, GDT, IDT, PIC, interrupt handling, physical memory management, VGA text mode, keyboard support, PIT timer and an interactive kernel shell."
-               aria-label="Khazar — A hobby x86_64 operating system written from scratch in C and Assembly. Features include long mode, GDT, IDT, PIC, interrupt handling, physical memory management, VGA text mode, keyboard support, PIT timer and an interactive kernel shell. (opens in a new tab)">
+               title="Hobby x86_64 operating system in C and Assembly: long mode, GDT, IDT, PIC, memory management, VGA text mode, keyboard, PIT timer, kernel shell."
+               aria-label="Khazar — Hobby x86_64 operating system in C and Assembly: long mode, GDT, IDT, PIC, memory management, VGA text mode, keyboard, PIT timer, kernel shell. (opens in a new tab)">
               <svg class="project-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
                 <rect x="3" y="4" width="26" height="21" fill="#c0c0c0" stroke="#000000"/>
                 <rect x="6" y="7" width="20" height="15" fill="#007a79"/>
@@ -223,14 +232,14 @@
                 <rect x="9" y="28" width="14" height="2" fill="#000000"/>
               </svg>
               <span class="project-name">Khazar</span>
-              <span class="project-desc">A hobby x86_64 operating system written from scratch in C and Assembly. Features include long mode, GDT, IDT, PIC, interrupt handling, physical memory management, VGA text mode, keyboard support, PIT timer and an interactive kernel shell.</span>
+              <span class="project-desc">Hobby x86_64 operating system in C and Assembly: long mode, GDT, IDT, PIC, memory management, VGA text mode, keyboard, PIT timer, kernel shell.</span>
               <span class="project-url">github.com/Voctl/Khazar</span>
             </a>
           </li>
           <li>
             <a class="project" href="https://github.com/Voctl/fm2k" target="_blank" rel="noopener"
-               title="A classic Windows 2000-inspired file manager written in Nim. Focused on a native desktop experience, traditional Explorer layout, filesystem navigation, folder tree, multiple file views and hand-drawn classic UI components."
-               aria-label="FM2K — A classic Windows 2000-inspired file manager written in Nim. Focused on a native desktop experience, traditional Explorer layout, filesystem navigation, folder tree, multiple file views and hand-drawn classic UI components. (opens in a new tab)">
+               title="Windows 2000-inspired file manager in Nim: native desktop experience, Explorer layout, folder tree, multiple file views."
+               aria-label="FM2K — Windows 2000-inspired file manager in Nim: native desktop experience, Explorer layout, folder tree, multiple file views. (opens in a new tab)">
               <svg class="project-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
                 <rect x="19" y="4" width="8" height="10" fill="#ffffff" stroke="#000000"/>
                 <polygon points="3,10 12,10 15,14 29,14 29,27 3,27" fill="#ffdf4d" stroke="#000000"/>
@@ -238,14 +247,14 @@
                 <rect x="6" y="22" width="9" height="2" fill="#ffffff"/>
               </svg>
               <span class="project-name">FM2K</span>
-              <span class="project-desc">A classic Windows 2000-inspired file manager written in Nim. Focused on a native desktop experience, traditional Explorer layout, filesystem navigation, folder tree, multiple file views and hand-drawn classic UI components.</span>
+              <span class="project-desc">Windows 2000-inspired file manager in Nim: native desktop experience, Explorer layout, folder tree, multiple file views.</span>
               <span class="project-url">github.com/Voctl/fm2k</span>
             </a>
           </li>
           <li>
             <a class="project" href="https://github.com/Voctl/pomo" target="_blank" rel="noopener"
-               title="A minimal C-based command-line Pomodoro timer with configurable work and break intervals, desktop notifications and i3status integration."
-               aria-label="pomo — A minimal C-based command-line Pomodoro timer with configurable work and break intervals, desktop notifications and i3status integration. (opens in a new tab)">
+               title="Minimal C Pomodoro timer for the command line: configurable intervals, notifications, i3status support."
+               aria-label="pomo — Minimal C Pomodoro timer for the command line: configurable intervals, notifications, i3status support. (opens in a new tab)">
               <svg class="project-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
                 <rect x="14" y="1" width="4" height="3" fill="#000000"/>
                 <rect x="3" y="6" width="3" height="2" fill="#000000"/>
@@ -259,14 +268,14 @@
                 <rect x="15" y="17" width="6" height="2" fill="#000000"/>
               </svg>
               <span class="project-name">pomo</span>
-              <span class="project-desc">A minimal C-based command-line Pomodoro timer with configurable work and break intervals, desktop notifications and i3status integration.</span>
+              <span class="project-desc">Minimal C Pomodoro timer for the command line: configurable intervals, notifications, i3status support.</span>
               <span class="project-url">github.com/Voctl/pomo</span>
             </a>
           </li>
           <li>
             <a class="project" href="https://github.com/Voctl/sym" target="_blank" rel="noopener"
-               title="An experimental programming language and compiler for symbolic and numerical mathematics, developed in C. Focused on language implementation, interpreters, intermediate representations and native code generation."
-               aria-label="Sym — An experimental programming language and compiler for symbolic and numerical mathematics, developed in C. Focused on language implementation, interpreters, intermediate representations and native code generation. (opens in a new tab)">
+               title="Experimental language and compiler for symbolic and numerical mathematics, in C: interpreters, IR, native code generation."
+               aria-label="Sym — Experimental language and compiler for symbolic and numerical mathematics, in C: interpreters, IR, native code generation. (opens in a new tab)">
               <svg class="project-icon" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
                 <rect x="5" y="3" width="22" height="26" fill="#ffffff" stroke="#000000"/>
                 <rect x="6" y="4" width="20" height="3" fill="#000080"/>
@@ -279,7 +288,7 @@
                 <rect x="10" y="22" width="12" height="3" fill="#000000"/>
               </svg>
               <span class="project-name">Sym</span>
-              <span class="project-desc">An experimental programming language and compiler for symbolic and numerical mathematics, developed in C. Focused on language implementation, interpreters, intermediate representations and native code generation.</span>
+              <span class="project-desc">Experimental language and compiler for symbolic and numerical mathematics, in C: interpreters, IR, native code generation.</span>
               <span class="project-url">github.com/Voctl/sym</span>
             </a>
           </li>
@@ -301,6 +310,10 @@
           <a class="badge badge-img" href="https://www.gnu.org/software/emacs/" target="_blank" rel="noopener"
              aria-label="GNU Emacs website (opens in a new tab)" title="GNU Emacs">
             <img src="https://cyber.dabamos.de/88x31/emacs.gif" height="31" alt="GNU Emacs">
+          </a>
+          <a class="badge badge-9front" href="http://www.9front.org/releases/" target="_blank" rel="noopener"
+             aria-label="9front releases website (opens in a new tab)">
+            <span class="badge-name">9front</span><span class="badge-sub">9front.org/releases</span>
           </a>
           <a class="badge badge-github" href="https://github.com/Voctl" target="_blank" rel="noopener"
              aria-label="Denis Gulmammadov on GitHub (opens in a new tab)">

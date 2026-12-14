@@ -15,6 +15,7 @@ No frameworks, no build step, no backend.
 | `style.css`  | All Windows 9x styling (bevels via borders/inset shadows) |
 | `script.js`  | Tab switching + tree expand/collapse (vanilla JS)     |
 | `favicon.svg`| 32×32 classic window icon                             |
+| `fonts/`     | Self-hosted Pixelated MS Sans Serif woff2 + license   |
 | `README.md`  | This file                                             |
 
 ## Run locally
@@ -56,10 +57,15 @@ There is nothing to compile — the files at the branch root are served as-is.
   Layout and control styling follow that original; all text, icons and
   links here are Denis's own. No personal data, images, PGP keys or
   donation links were carried over.
+- Typography is the self-hosted **Pixelated MS Sans Serif** (by &ldquo;lou&rdquo;
+  via Fontstruct, CC BY-SA 3.0 — see `fonts/LICENSE-ms-sans-serif.txt`),
+  used at its designed 11px size. Embedding it fixes the old Tahoma
+  fallback lottery (wide DejaVu Sans on Linux, etc.): every visitor gets
+  the same authentic Windows 9x pixel text.
 - The *Webrings / Internet* box deliberately claims no webring membership.
   Its 88&times;31 badges link only to real destinations: NetBSD, GNU Emacs,
-  GitHub, GitLab and Void Linux. Add a real webring badge there only when
-  actually joined.
+  9front, GitHub, GitLab and Void Linux. Add a real webring badge there
+  only when actually joined.
 - The NetBSD (Tenor) and GNU Emacs (88&times;31) images in *About me* and
   *Webrings / Internet* are hotlinked from their original hosts, as
   specified; if either host stops serving them, download copies locally

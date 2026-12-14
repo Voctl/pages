@@ -83,4 +83,25 @@
       );
     });
   });
+
+  /* ---------------------------------------------------------- project list */
+  // Classic ListView selection: clicking or tabbing to an entry marks it
+  // selected (navy label highlight) and clears the previous selection.
+  // The links themselves keep their normal behaviour (open in new tab).
+  var projects = document.querySelectorAll(".project");
+
+  function selectProject(link) {
+    Array.prototype.forEach.call(projects, function (p) {
+      p.classList.toggle("selected", p === link);
+    });
+  }
+
+  Array.prototype.forEach.call(projects, function (link) {
+    link.addEventListener("click", function () {
+      selectProject(link);
+    });
+    link.addEventListener("focus", function () {
+      selectProject(link);
+    });
+  });
 })();
