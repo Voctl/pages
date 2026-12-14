@@ -381,15 +381,6 @@ main {
   border-color: var(--dark-shadow) var(--face-white) var(--face-white) var(--dark-shadow);
   box-shadow: inset -1px -1px var(--face-light), inset 1px 1px var(--shadow);
 }
-.badge-name {
-  font-weight: 700;
-  font-size: 12px;
-  line-height: 1.15;
-}
-.badge-sub {
-  font-size: 8px;
-  line-height: 1.2;
-}
 .badge-img {
   padding: 0;
   background: var(--face);
@@ -400,14 +391,6 @@ main {
   height: 31px;
   width: auto;
 }
-.badge-netbsd { background: #c1271b; }
-.badge-9front { background: #222222; }
-.badge-openbsd { background: #000000; }
-.badge-fsf { background: #0077c8; }
-.badge-riscv { background: #003087; }
-.badge-github { background: #24292f; }
-.badge-gitlab { background: #c23b22; }
-.badge-void   { background: #478061; }
 
 /* ------------------------------------------------------------------- footer */
 .statusbar {
