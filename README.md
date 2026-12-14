@@ -64,8 +64,12 @@ There is nothing to compile — the files at the branch root are served as-is.
   the same authentic Windows 9x pixel text.
 - The *Webrings / Internet* box deliberately claims no webring membership.
   Its 88&times;31 badges link only to real destinations: NetBSD, GNU Emacs,
-  9front, GitHub, GitLab and Void Linux. Add a real webring badge there
-  only when actually joined.
+  9front, Haiku, OpenBSD, FSF, RISC-V, GitHub, GitLab and Void Linux
+  (plus one non-linking joke badge: &ldquo;best viewed with any browser&rdquo;).
+  Add a real webring badge there only when actually joined. The Haiku/BeOS
+  and any-browser GIFs in `badges/` are from the dabamos 88&times;31
+  collection (https://cyber.dabamos.de/88x31/), copied locally instead of
+  hotlinked.
 - The NetBSD (Tenor) and GNU Emacs (88&times;31) images in *About me* and
   *Webrings / Internet* are hotlinked from their original hosts, as
   specified; if either host stops serving them, download copies locally

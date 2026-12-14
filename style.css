@@ -402,6 +402,9 @@ main {
 }
 .badge-netbsd { background: #c1271b; }
 .badge-9front { background: #222222; }
+.badge-openbsd { background: #000000; }
+.badge-fsf { background: #0077c8; }
+.badge-riscv { background: #003087; }
 .badge-github { background: #24292f; }
 .badge-gitlab { background: #c23b22; }
 .badge-void   { background: #478061; }
