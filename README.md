@@ -57,7 +57,12 @@ There is nothing to compile — the files at the branch root are served as-is.
   links here are Denis's own. No personal data, images, PGP keys or
   donation links were carried over.
 - The *Webrings / Internet* box deliberately claims no webring membership.
-  Its badges link only to real public profiles (GitHub, GitLab) and
-  Void Linux. Add a real webring badge there only when actually joined.
+  Its 88&times;31 badges link only to real destinations: NetBSD, GNU Emacs,
+  GitHub, GitLab and Void Linux. Add a real webring badge there only when
+  actually joined.
+- The NetBSD (Tenor) and GNU Emacs (88&times;31) images in *About me* and
+  *Webrings / Internet* are hotlinked from their original hosts, as
+  specified; if either host stops serving them, download copies locally
+  and point the `<img>` tags at them.
 
 © Denis Gulmammadov

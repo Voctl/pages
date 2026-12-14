@@ -115,6 +115,19 @@ main {
   font-size: 13px;
   line-height: 1.5;
 }
+.about-images {
+  text-align: center;
+  margin: 10px 0 6px;
+}
+.about-images img {
+  vertical-align: middle;
+  margin: 0 3px;
+}
+.motto {
+  text-align: center;
+  font-family: "Courier New", Courier, monospace;
+  margin: 6px 0 2px;
+}
 
 /* --------------------------------------------------------------------- tabs */
 .tabs {
@@ -354,6 +367,17 @@ main {
   font-size: 8px;
   line-height: 1.2;
 }
+.badge-img {
+  padding: 0;
+  background: var(--face);
+  overflow: hidden;
+}
+.badge-img img {
+  display: block;
+  height: 31px;
+  width: auto;
+}
+.badge-netbsd { background: #c1271b; }
 .badge-github { background: #24292f; }
 .badge-gitlab { background: #c23b22; }
 .badge-void   { background: #478061; }
