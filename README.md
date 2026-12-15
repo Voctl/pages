@@ -65,12 +65,12 @@ There is nothing to compile — the files at the branch root are served as-is.
 - The *Webrings / Internet* box deliberately claims no webring membership.
   Its 88&times;31 badges are all GIF images in `badges/` (no CSS text badges)
   linking only to real destinations: NetBSD, GNU Emacs, 9front, Haiku,
-  OpenBSD, RISC-V, GitHub, GitLab and Buy Me a Coffee (plus one
+  OpenBSD, FreeBSD, RISC-V, GitHub and GitLab (plus one
   non-linking joke badge:
   &ldquo;best viewed with any browser&rdquo;). The NetBSD, Emacs, GitHub,
   Haiku/BeOS and any-browser GIFs are from the dabamos 88&times;31
   collection (https://cyber.dabamos.de/88x31/), copied locally instead of
-  hotlinked; the 9front, OpenBSD, RISC-V, GitLab and Buy Me a Coffee GIFs
+  hotlinked; the 9front, OpenBSD, FreeBSD, RISC-V and GitLab GIFs
   are home-made two-frame blink animations (no suitable buttons exist in
   the dabamos collection). Add a real webring badge there only when
   actually joined.
