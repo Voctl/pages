@@ -1,0 +1,7 @@
+# Generated site and cached mirrors (never commit)
+cache/
+repos/
+public/
+state/
+tmp/
+*.tmp

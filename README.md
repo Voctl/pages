@@ -1,82 +1,110 @@
-# Denis' New Old Website
+# voctl — static personal website & git index
 
-Personal website of **Denis Gulmammadov** — a static recreation, in plain
-HTML/CSS/JS, of the kind of site built with the Avalonia Classic theme:
-dark teal desktop, one big raised gray window, a narrow blue title bar,
-group boxes, a tabbed "terminal", tree views and a ListView of projects.
+Minimal, static personal website and Git repository viewer modeled after
+[srcdump.net/shrub](https://srcdump.net/shrub/), built with POSIX `sh`, `git`,
+`make`, `awk`, `curl`, `jq`, and plain HTML/CSS.
 
-No frameworks, no build step, no backend.
+No JavaScript, no Node.js, no frameworks, no database.
 
-## Files
+## Features
 
-| File         | What it is                                            |
-|--------------|-------------------------------------------------------|
-| `index.html` | The whole page (semantic HTML)                        |
-| `style.css`  | All Windows 9x styling (bevels via borders/inset shadows) |
-| `script.js`  | Tab switching + tree expand/collapse (vanilla JS)     |
-| `favicon.svg`| 32×32 classic window icon                             |
-| `fonts/`     | Self-hosted Pixelated MS Sans Serif woff2 + license   |
-| `README.md`  | This file                                             |
+- **Shrub-style layout**: high-contrast white/navy serif & monospace aesthetic
+  (`#1a2a44` ink, `#7689b3` 1px borders), two-column profile + repository cards
+  homepage, flat ranked table (`/table/`), global recent commits (`/commits/`),
+  and `/about/`.
+- **Automatic repository discovery**: fetches all public repositories from
+  GitHub (`Voctl`) and Codeberg (`voctl`) with full API pagination.
+- **Duplicate grouping**: matches repositories across both forges
+  case-insensitively into one entry showing both GitHub and Codeberg links.
+- **Combined star ranking**: sorts all repositories highest-first by
+  `github_stars + codeberg_stars`, showing each forge's count separately.
+- **Curated full Git mirroring** (`bin/mirror.sh` + `MIRROR_ALLOWLIST`):
+  - All public GitHub and Codeberg repositories remain visible and ranked on
+    the site, while only a curated allowlist of original non-fork projects in
+    [`config.sh`](config.sh) receives full bare Git mirrors and static repo
+    pages (`kh9 fm2k pomo rat holycc Proce rnn rae`).
+  - Preserves complete Git history, every branch, and every tag (never
+    shallow). Unselected repositories are never cloned or mirrored.
+  - Keeps total mirror storage around **~23 MB** (~3% of Codeberg's 750 MiB
+    account quota).
+  - Refuses to overwrite `EXCLUDE_REPOS` (including `pages`) or unrelated /
+    diverged Codeberg repositories (checks both branches and tags).
+  - Passes `CODEBERG_TOKEN` strictly via `GIT_CONFIG_COUNT` HTTP header (never
+    in URLs, `.git/config`, or command output).
+- **Complete commit history**:
+  - Generates static HTML pages for every repository: `summary`, `tree`,
+    source files (line-numbered), `branches`, `tags`, paginated `log` (every
+    commit from root to latest, zero cutoff), and individual commit pages with
+    parent links, stats, and colored unified diffs.
 
-## Run locally
-
-Either open `index.html` in a browser, or serve the folder:
+## Build locally
 
 ```sh
-python3 -m http.server 8000
-# then visit http://localhost:8000/
+# 1. Discover repos & stars, fetch full bare local mirrors, generate public/
+make build
+
+# 2. Preview locally at http://127.0.0.1:8000/
+make serve
+
+# 3. Regenerate HTML without re-fetching from the network
+make rebuild
+
+# 4. Also push full mirrors of all owned GitHub repos to Codeberg
+export CODEBERG_TOKEN=your_codeberg_token_with_write_repository_scope
+make mirror
 ```
 
-## Deploy
+`cache/`, `repos/`, `public/`, and `state/` are gitignored and never committed
+to `main`.
 
-Codeberg Pages serves the **`pages` branch** of the `pages` repository
-(not `main`) at `https://voctl.codeberg.page/`. This repo keeps the site
-on both `main` and `pages`; after committing on `main`, publish with:
+## Automated Deployment (Codeberg Pages)
 
-```sh
-git push origin main:pages
-```
+This repository includes [`.forgejo/workflows/deploy.yml`](.forgejo/workflows/deploy.yml),
+which runs on every push to `main`, every 6 hours on schedule, and via manual
+dispatch. It deploys `public/` directly to `https://voctl.codeberg.page/` using
+`https://codeberg.org/git-pages/action@v2`.
 
-There is nothing to compile — the files at the branch root are served as-is.
+### One-time Codeberg setup required
 
-## Editing
+1. **Enable Actions** on `voctl/pages`:
+   - Open `https://codeberg.org/voctl/pages/settings/units`
+   - Enable **Actions**.
+2. **Add mirror secret** (for automated GitHub → Codeberg full mirroring):
+   - Create a Codeberg Personal Access Token with `write:repository` scope.
+   - In `voctl/pages` → **Settings → Actions → Secrets**, add:
+     - `CODEBERG_MIRROR_TOKEN`: your Codeberg token.
+   - *(Optional)* Add `GH_DISCOVERY_TOKEN` (public-read GitHub token) if you
+     ever hit unauthenticated GitHub API rate limits.
+3. **Verify `git-pages` works**:
+   - Trigger the **Mirror, Build and Deploy** workflow manually once from the
+     **Actions** tab and confirm `https://voctl.codeberg.page/` updates.
 
-- **Last updated date** — in the footer of `index.html`, edit the
-  `<time>` element's text and its `datetime` attribute by hand.
-- **Add a project** — copy an `<li>` in the *My Projects* ListView, change
-  the link, name, description (`title` holds the tooltip text) and the
-  little inline SVG pixel icon. Add a matching link in the terminal tabs
-  (`whoami` → Current projects, and `netstat -rn` → Projects).
-- **whoami / uname -a content** — plain `<li>`s in the tree views; branches
-  with a `+`/`-` toggle button expand and collapse.
+### Fallback manual deployment (without Actions)
 
-## Notes
+If you prefer deploying without Forgejo Actions, build locally (`make build`),
+publish the contents of `public/` to the orphan `pages` branch of `voctl/pages`,
+and ensure the `git-pages` webhook is enabled under **Settings → Webhooks**.
 
-- Design inspiration: Crystal's website source
-  (https://codeberg.org/crystaltrd/pages), an Avalonia Classic app.
-  Layout and control styling follow that original; all text, icons and
-  links here are Denis's own. No personal data, images, PGP keys or
-  donation links were carried over.
-- Typography is the self-hosted **Pixelated MS Sans Serif** (by &ldquo;lou&rdquo;
-  via Fontstruct, CC BY-SA 3.0 — see `fonts/LICENSE-ms-sans-serif.txt`),
-  used at its designed 11px size. Embedding it fixes the old Tahoma
-  fallback lottery (wide DejaVu Sans on Linux, etc.): every visitor gets
-  the same authentic Windows 9x pixel text.
-- The *Webrings / Internet* box deliberately claims no webring membership.
-  Its 88&times;31 badges are all GIF images in `badges/` (no CSS text badges)
-  linking only to real destinations: NetBSD, GNU Emacs, 9front, Haiku,
-  OpenBSD, FreeBSD, RISC-V, GitHub and GitLab (plus one
-  non-linking joke badge:
-  &ldquo;best viewed with any browser&rdquo;). The NetBSD, Emacs, GitHub,
-  Haiku/BeOS and any-browser GIFs are from the dabamos 88&times;31
-  collection (https://cyber.dabamos.de/88x31/), copied locally instead of
-  hotlinked; the 9front, OpenBSD, FreeBSD, RISC-V and GitLab GIFs
-  are home-made two-frame blink animations (no suitable buttons exist in
-  the dabamos collection). Add a real webring badge there only when
-  actually joined.
-- The NetBSD (Tenor) and GNU Emacs (88&times;31) images in *About me* are
-  hotlinked from their original hosts, as specified; if either host stops
-  serving them, download copies locally and point the `<img>` tags at them.
-  (The *Webrings / Internet* Emacs badge is a local copy: `badges/emacs.gif`.)
+## Configuration
 
-© Denis Gulmammadov
+Edit [`config.sh`](config.sh) or override variables via environment:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `GH_USER` | `Voctl` | GitHub username |
+| `CB_USER` | `voctl` | Codeberg username |
+| `MIRROR_ALLOWLIST` | `kh9 fm2k pomo rat holycc Proce rnn rae` | Space-separated allowlist of original repos to mirror & render |
+| `EXCLUDE_REPOS` | `pages` | Repos never overwritten by `mirror.sh` |
+| `ALLOWED_EXISTING_MIRRORS` | `kh9` | Pre-existing Codeberg repos verified as GH mirrors |
+| `LOG_PAGE_SIZE` | `100` | Commits per static log page |
+| `MAX_BLOB_BYTES` | `524288` | Max file size rendered inline |
+| `MAX_DIFF_LINES` | `4000` | Max diff lines rendered per commit page |
+
+## Note on stagit
+
+`stagit` is not installed on the build host or Codeberg's default CI container
+(and requires compiling against `libgit2`), and its default templates differ
+from Shrub's layout and emit a single unbounded `log.html`. The generator in
+[`bin/gen-repo.sh`](bin/gen-repo.sh) reproduces Shrub's exact markup and CSS
+using only POSIX `sh`, `git`, and `awk` while supporting complete paginated
+commit histories and full per-commit diff pages.

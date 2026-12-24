@@ -1,0 +1,60 @@
+/* Minimal chroma-compatible syntax & diff palette (matching srcdump.net) */
+.bg,
+.chroma {
+  background-color: #ffffff;
+}
+
+.chroma .line {
+  display: flex;
+}
+
+.chroma .ln {
+  white-space: pre;
+  -webkit-user-select: none;
+  user-select: none;
+  min-width: 3.1em;
+  text-align: right;
+  padding-right: 0.55em;
+  margin-right: 0.6em;
+  color: #7689b3;
+  border-right: 1px solid #dce2ee;
+}
+
+.chroma .ln:target {
+  background-color: #e5e5e5;
+}
+
+.chroma .lnlinks {
+  outline: none;
+  text-decoration: none;
+  color: inherit;
+}
+
+.chroma .cl {
+  white-space: pre;
+}
+
+.chroma .gi {
+  color: #000000;
+  background-color: #ddffdd;
+}
+
+.chroma .gd {
+  color: #000000;
+  background-color: #ffdddd;
+}
+
+.chroma .gu {
+  color: #556688;
+  background-color: #f4f6fa;
+}
+
+.chroma .gh {
+  color: #1a2a44;
+  font-weight: bold;
+}
+
+.chroma .go {
+  color: #666666;
+  font-style: italic;
+}
