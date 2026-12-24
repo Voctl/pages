@@ -37,10 +37,6 @@ total_stars=0
 
 while IFS="$TAB" read -r slug name desc tstars gh_stars cb_stars gh_exists cb_exists gh_url cb_url gh_clone cb_clone default_branch is_fork mirror updated; do
 	[ -z "$slug" ] && continue
-	repo_count=$((repo_count + 1))
-	total_stars=$((total_stars + tstars))
-	[ "$is_fork" = "1" ] && fork_count=$((fork_count + 1))
-	[ "$gh_exists" = "1" ] && [ "$cb_exists" = "1" ] && dup_count=$((dup_count + 1))
 
 	if [ "$mirror" = "1" ] && [ -d "$REPOS_DIR/${slug}.git" ]; then
 		echo "[gen] $name (★$tstars = gh:$gh_stars + cb:$cb_stars)"
@@ -49,10 +45,27 @@ while IFS="$TAB" read -r slug name desc tstars gh_stars cb_stars gh_exists cb_ex
 			"$gh_exists" "$cb_exists" "$gh_url" "$cb_url" "$gh_clone" "$cb_clone" \
 			"$default_branch" "$is_fork" "$updated"
 		generated_count=$((generated_count + 1))
+		repo_count=$((repo_count + 1))
+		total_stars=$((total_stars + tstars))
+		[ "$is_fork" = "1" ] && fork_count=$((fork_count + 1))
+		[ "$gh_exists" = "1" ] && [ "$cb_exists" = "1" ] && dup_count=$((dup_count + 1))
+	elif [ "${SHOW_ONLY_MIRRORED:-1}" != "1" ]; then
+		repo_count=$((repo_count + 1))
+		total_stars=$((total_stars + tstars))
+		[ "$is_fork" = "1" ] && fork_count=$((fork_count + 1))
+		[ "$gh_exists" = "1" ] && [ "$cb_exists" = "1" ] && dup_count=$((dup_count + 1))
 	fi
 done < "$REPOS_TSV"
 
-site_stats="${repo_count} repos (${generated_count} indexed with full history, ${dup_count} mirrored, ${fork_count} forks) &middot; ${total_stars} combined stars"
+if [ "${SHOW_ONLY_MIRRORED:-1}" = "1" ]; then
+	site_stats="${generated_count} mirrored projects (${dup_count} on both forges) &middot; ${total_stars} combined stars"
+	home_stats="${generated_count} mirrored projects &middot; ${dup_count} on both forges &middot; ★ ${total_stars} total"
+	table_lead="all ${generated_count} mirrored projects ranked by combined star count (github + codeberg)."
+else
+	site_stats="${repo_count} repos (${generated_count} indexed with full history, ${dup_count} mirrored, ${fork_count} forks) &middot; ${total_stars} combined stars"
+	home_stats="${repo_count} projects &middot; ${generated_count} mirrored w/ full history &middot; ${dup_count} on both forges &middot; ★ ${total_stars} total"
+	table_lead="all ${repo_count} public repositories ranked by combined star count (github + codeberg)."
+fi
 
 # ============================================================
 # 1. Homepage: Shrub two-column user layout (ranked by combined stars desc)
@@ -96,7 +109,7 @@ site_stats="${repo_count} repos (${generated_count} indexed with full history, $
           </section>
 
           <div class="user-stats">
-            ${repo_count} projects &middot; ${generated_count} mirrored w/ full history &middot; ${dup_count} on both forges &middot; ★ ${total_stars} total
+            ${home_stats}
           </div>
         </div>
       </section>
@@ -149,7 +162,7 @@ EOF
           </nav>
         </div>
 EOF
-		else
+		elif [ "${SHOW_ONLY_MIRRORED:-1}" != "1" ]; then
 			# Non-mirrored project: link directly to forge while keeping it ranked by stars
 			_primary_url="$gh_url"
 			[ "$_primary_url" = "-" ] && _primary_url="$cb_url"
@@ -192,7 +205,7 @@ EOF
     <div id="site_link"><a href="/">${SITE_NAME}</a> / table</div>
   </nav>
   <main class="action-index">
-    <p class="text-sm mt-0 mb">all ${repo_count} public repositories ranked by combined star count (github + codeberg).</p>
+    <p class="text-sm mt-0 mb">${table_lead}</p>
     <table class="index-table">
       <thead>
         <tr>
@@ -209,6 +222,9 @@ EOF
 	rank=0
 	while IFS="$TAB" read -r slug name desc tstars gh_stars cb_stars gh_exists cb_exists gh_url cb_url gh_clone cb_clone default_branch is_fork mirror updated; do
 		[ -z "$slug" ] && continue
+		if [ "${SHOW_ONLY_MIRRORED:-1}" = "1" ] && { [ "$mirror" != "1" ] || [ ! -d "$PUBLIC_DIR/${slug}" ]; }; then
+			continue
+		fi
 		rank=$((rank + 1))
 		esc_name=$(html_escape_str "$name")
 		if [ "$desc" = "-" ] || [ -z "$desc" ]; then
@@ -312,8 +328,8 @@ EOF
       </ul>
       <h2>how this site is built</h2>
       <p>this site is generated statically using POSIX <code>sh</code>, <code>git</code>, <code>make</code>, <code>awk</code>, <code>curl</code>, and <code>jq</code>. no javascript, no frameworks, no database.</p>
-      <p>all public repositories from github and codeberg are discovered and ranked by combined star count. a curated allowlist of original projects (<code>${MIRROR_ALLOWLIST}</code>) is mirrored in full (every commit, branch, and tag; never shallow) and rendered with complete paginated commit history and individual commit diffs. repositories present on both forges are grouped into a single entry showing both star counts separately.</p>
-      <p>non-allowlisted repositories remain visible in the ranked index with direct links to github or codeberg, without being cloned or mirrored, keeping storage well within codeberg's 750 mib quota.</p>
+      <p>this site displays a curated allowlist of original projects (<code>${MIRROR_ALLOWLIST}</code>), discovered from github and codeberg, mirrored in full (every commit, branch, and tag; never shallow) to codeberg, ranked by combined star count, and rendered with complete paginated commit history and individual commit diffs. repositories present on both forges are grouped into a single entry showing both star counts separately.</p>
+      <p>unlisted repositories are excluded from mirroring and omitted from the index to keep the site focused and well within codeberg's 750 mib quota.</p>
       <div class="badges-row">
         <a href="https://www.openbsd.org/" rel="noopener"><img src="/badges/openbsd.gif" width="88" height="31" alt="OpenBSD"></a>
         <a href="https://www.freebsd.org/" rel="noopener"><img src="/badges/freebsd.gif" width="88" height="31" alt="FreeBSD"></a>

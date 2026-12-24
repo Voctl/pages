@@ -20,7 +20,11 @@ ALLOWED_EXISTING_MIRRORS="${ALLOWED_EXISTING_MIRRORS:-kh9}"
 # (complete Git history, branches, tags) and render as static repo pages.
 # All other discovered public repositories still appear in the ranked index
 # with direct links to GitHub/Codeberg, without being cloned or mirrored.
-MIRROR_ALLOWLIST="${MIRROR_ALLOWLIST:-kh9 fm2k pomo rat Proce rnn}"
+MIRROR_ALLOWLIST="${MIRROR_ALLOWLIST:-kh9 fm2k pomo rat Proce rnn NimFileM http b58}"
+
+# 1 = display ONLY mirrored repositories on the homepage and /table/
+# 0 = display all discovered repositories (including non-mirrored external links)
+SHOW_ONLY_MIRRORED="${SHOW_ONLY_MIRRORED:-1}"
 
 # Static pagination size for commit log pages
 LOG_PAGE_SIZE="${LOG_PAGE_SIZE:-100}"

@@ -19,10 +19,11 @@ No JavaScript, no Node.js, no frameworks, no database.
 - **Combined star ranking**: sorts all repositories highest-first by
   `github_stars + codeberg_stars`, showing each forge's count separately.
 - **Curated full Git mirroring** (`bin/mirror.sh` + `MIRROR_ALLOWLIST`):
-  - All public GitHub and Codeberg repositories remain visible and ranked on
-    the site, while only a curated allowlist of original non-fork projects in
+  - Only a curated allowlist of original non-fork projects in
     [`config.sh`](config.sh) receives full bare Git mirrors and static repo
-    pages (`kh9 fm2k pomo rat Proce rnn`).
+    pages (`kh9 fm2k pomo rat Proce rnn NimFileM http b58`).
+  - With `SHOW_ONLY_MIRRORED=1` (default), the homepage and `/table/` display
+    only the mirrored projects, ranked by combined stars highest-first.
   - Preserves complete Git history, every branch, and every tag (never
     shallow). Unselected repositories are never cloned or mirrored.
   - Keeps total mirror storage around **~23 MB** (~3% of Codeberg's 750 MiB
@@ -94,7 +95,8 @@ Edit [`config.sh`](config.sh) or override variables via environment:
 | --- | --- | --- |
 | `GH_USER` | `Voctl` | GitHub username |
 | `CB_USER` | `voctl` | Codeberg username |
-| `MIRROR_ALLOWLIST` | `kh9 fm2k pomo rat Proce rnn` | Space-separated allowlist of original repos to mirror & render |
+| `MIRROR_ALLOWLIST` | `kh9 fm2k pomo rat Proce rnn NimFileM http b58` | Space-separated allowlist of original repos to mirror & render |
+| `SHOW_ONLY_MIRRORED` | `1` | Show only mirrored projects on homepage and `/table/` (`0` shows all) |
 | `EXCLUDE_REPOS` | `pages` | Repos never overwritten by `mirror.sh` |
 | `ALLOWED_EXISTING_MIRRORS` | `kh9` | Pre-existing Codeberg repos verified as GH mirrors |
 | `LOG_PAGE_SIZE` | `100` | Commits per static log page |
