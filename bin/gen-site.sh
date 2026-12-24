@@ -145,7 +145,7 @@ EOF
         <div class="box home-card home-card-single">
           <div>
             <div class="repo-head">
-              <p class="repo-name"><a href="/${slug}/">${SITE_NAME}/${esc_name}</a><span class="repo-tag repo-tag-mirrored">mirrored</span></p>
+              <p class="repo-name"><a href="/${slug}/">${SITE_NAME}/${esc_name}</a></p>
               <span class="repo-stars">${stars_text}</span>
             </div>
             <div class="repo-desc">${esc_desc}</div>
@@ -245,7 +245,7 @@ EOF
 			_f="${_f}<a href=\"$(html_escape_str "$cb_url")\" rel=\"noopener\">cb</a>"
 		fi
 		if [ "$mirror" = "1" ] && [ -d "$PUBLIC_DIR/${slug}" ]; then
-			_nlink="<a href=\"/${slug}/\">${esc_name}</a> <span class=\"repo-tag repo-tag-mirrored\">mirrored</span>"
+			_nlink="<a href=\"/${slug}/\">${esc_name}</a>"
 		else
 			_pu="$gh_url"; [ "$_pu" = "-" ] && _pu="$cb_url"
 			_tag_txt=""

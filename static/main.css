@@ -562,12 +562,6 @@ footer {
   vertical-align: middle;
 }
 
-.repo-tag-mirrored {
-  border-color: #1a2a44;
-  background-color: #eef2f9;
-  color: #1a2a44;
-}
-
 .repo-desc {
   font-size: 0.88rem;
   line-height: 1.28;
