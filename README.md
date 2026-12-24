@@ -22,7 +22,7 @@ No JavaScript, no Node.js, no frameworks, no database.
   - All public GitHub and Codeberg repositories remain visible and ranked on
     the site, while only a curated allowlist of original non-fork projects in
     [`config.sh`](config.sh) receives full bare Git mirrors and static repo
-    pages (`kh9 fm2k pomo rat holycc Proce rnn rae`).
+    pages (`kh9 fm2k pomo rat Proce rnn`).
   - Preserves complete Git history, every branch, and every tag (never
     shallow). Unselected repositories are never cloned or mirrored.
   - Keeps total mirror storage around **~23 MB** (~3% of Codeberg's 750 MiB
@@ -70,7 +70,8 @@ dispatch. It deploys `public/` directly to `https://voctl.codeberg.page/` using
    - Open `https://codeberg.org/voctl/pages/settings/units`
    - Enable **Actions**.
 2. **Add mirror secret** (for automated GitHub → Codeberg full mirroring):
-   - Create a Codeberg Personal Access Token with `write:repository` scope.
+   - Create a Codeberg Personal Access Token with `write:repository` and
+     `write:user` scopes (required to create new mirror repositories).
    - In `voctl/pages` → **Settings → Actions → Secrets**, add:
      - `CODEBERG_MIRROR_TOKEN`: your Codeberg token.
    - *(Optional)* Add `GH_DISCOVERY_TOKEN` (public-read GitHub token) if you
@@ -93,7 +94,7 @@ Edit [`config.sh`](config.sh) or override variables via environment:
 | --- | --- | --- |
 | `GH_USER` | `Voctl` | GitHub username |
 | `CB_USER` | `voctl` | Codeberg username |
-| `MIRROR_ALLOWLIST` | `kh9 fm2k pomo rat holycc Proce rnn rae` | Space-separated allowlist of original repos to mirror & render |
+| `MIRROR_ALLOWLIST` | `kh9 fm2k pomo rat Proce rnn` | Space-separated allowlist of original repos to mirror & render |
 | `EXCLUDE_REPOS` | `pages` | Repos never overwritten by `mirror.sh` |
 | `ALLOWED_EXISTING_MIRRORS` | `kh9` | Pre-existing Codeberg repos verified as GH mirrors |
 | `LOG_PAGE_SIZE` | `100` | Commits per static log page |
