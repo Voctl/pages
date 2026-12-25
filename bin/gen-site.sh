@@ -104,7 +104,7 @@ fi
               <li><a href="https://github.com/${GH_USER}" rel="noopener">github.com/${GH_USER}</a></li>
               <li><a href="https://codeberg.org/${CB_USER}" rel="noopener">codeberg.org/${CB_USER}</a></li>
               <li><a href="https://gitlab.com/denisgulmd" rel="noopener">gitlab.com/denisgulmd</a></li>
-              <li><a href="/table/">flat ranked table</a> &middot; <a href="/commits/">recent commits</a> &middot; <a href="/about/">about</a></li>
+              <li><a href="/table/">flat ranked table</a> &middot; <a href="/commits/">recent commits</a> &middot; <a href="/atom.xml">atom</a> &middot; <a href="/about/">about</a></li>
             </ul>
           </section>
 
@@ -281,7 +281,7 @@ EOF
     <div id="site_link"><a href="/">${SITE_NAME}</a> / commits</div>
   </nav>
   <main class="root-commits-shell">
-    <p class="text-sm mt-0 mb">latest ${GLOBAL_COMMITS} commits across all indexed repositories.</p>
+    <p class="text-sm mt-0 mb">latest ${GLOBAL_COMMITS} commits across all indexed repositories (<a href="/atom.xml">atom feed</a>).</p>
     <div class="box summary-commit-box">
 EOF
 	cat "$CACHE_DIR"/global_commits/*.tsv 2>/dev/null | sort -t"$TAB" -k1,1nr | head -n "$GLOBAL_COMMITS" | \
@@ -347,5 +347,47 @@ EOF
 EOF
 	render_footer "$gen_at" "$site_stats"
 } > "$PUBLIC_DIR/about/index.html"
+
+# ============================================================
+# 5. Atom feed (/atom.xml)
+# ============================================================
+feed_updated=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+{
+	cat <<EOF
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>${SITE_NAME} — commits</title>
+  <subtitle>$(html_escape_str "$SITE_DESC")</subtitle>
+  <id>${SITE_URL}/atom.xml</id>
+  <link href="${SITE_URL}/atom.xml" rel="self" type="application/atom+xml"/>
+  <link href="${SITE_URL}/" rel="alternate" type="text/html"/>
+  <updated>${feed_updated}</updated>
+  <author><name>${SITE_NAME}</name></author>
+EOF
+	cat "$CACHE_DIR"/global_commits/*.tsv 2>/dev/null | sort -t"$TAB" -k1,1nr | head -n 50 | \
+	awk -F'\t' -v url="$SITE_URL" -v site="$SITE_NAME" '
+	function esc(s) {
+		gsub(/&/, "\\&amp;", s)
+		gsub(/</, "\\&lt;", s)
+		gsub(/>/, "\\&gt;", s)
+		gsub(/"/, "\\&quot;", s)
+		return s
+	}
+	{
+		ts = $1 + 0
+		cslug = $3; cname = $4; csha = $5; cshort = $6; cauth = $7; csubj = $8
+		iso = strftime("%Y-%m-%dT%H:%M:%SZ", ts, 1)
+		link = url "/" cslug "/commits/" csha ".html"
+		print "  <entry>"
+		print "    <title>[" esc(cname) " " cshort "] " esc(csubj) "</title>"
+		print "    <id>" link "</id>"
+		print "    <link href=\"" link "\" rel=\"alternate\" type=\"text/html\"/>"
+		print "    <updated>" iso "</updated>"
+		print "    <author><name>" esc(cauth) "</name></author>"
+		print "    <summary type=\"text\">" esc(site "/" cname " (" cshort "): " csubj) "</summary>"
+		print "  </entry>"
+	}'
+	printf '</feed>\n'
+} > "$PUBLIC_DIR/atom.xml"
 
 echo "site generated in $PUBLIC_DIR: $repo_count repos ($generated_count indexed, $dup_count mirrored, $fork_count forks), $total_stars combined stars"

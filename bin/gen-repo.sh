@@ -712,14 +712,120 @@ EOF
 			printf '    <div class="box text-sm muted">binary file (%s bytes).</div>\n' "$bsz"
 		else
 			printf '    <pre class="chroma code-view"><code>'
-			git -C "$bare" cat-file -p "$bsha" | awk '
+			_ext=""
+			case "$fpath" in
+				*.c|*.h|*.cc|*.cpp|*.hpp|*.hc|*.HC) _ext="c" ;;
+				*.rs) _ext="rs" ;;
+				*.nim|*.nims) _ext="nim" ;;
+				*.py) _ext="py" ;;
+				*.sh|*.bash|*.zsh|*.mk|*Makefile|*makefile) _ext="sh" ;;
+			esac
+			git -C "$bare" cat-file -p "$bsha" | awk -v lang="$_ext" '
+			function esc(s) {
+				gsub(/&/, "\\&amp;", s)
+				gsub(/</, "\\&lt;", s)
+				gsub(/>/, "\\&gt;", s)
+				gsub(/"/, "\\&quot;", s)
+				return s
+			}
+			function add_kw(str, arr,    a, n, i) {
+				n = split(str, a, " ")
+				for (i = 1; i <= n; i++) arr[a[i]] = 1
+			}
+			BEGIN {
+				in_blk = 0
+				if (lang == "c") {
+					add_kw("auto break case const continue default do else enum extern for goto if inline register restrict return sizeof static struct switch typedef union volatile while _Alignas _Alignof _Atomic _Bool _Complex _Generic _Imaginary _Noreturn _Static_assert _Thread_local class public private protected template typename namespace using virtual override final new delete try catch throw noexcept nullptr true false", kw)
+					add_kw("void char short int long float double signed unsigned size_t ssize_t int8_t int16_t int32_t int64_t uint8_t uint16_t uint32_t uint64_t uintptr_t bool FILE U0 U8 U16 U32 U64 I8 I16 I32 I64 F64", kt)
+				} else if (lang == "rs") {
+					add_kw("as async await break const continue crate dyn else enum extern false fn for if impl in let loop match mod move mut pub ref return self Self static struct super trait true type unsafe use where while", kw)
+					add_kw("bool char str u8 u16 u32 u64 u128 usize i8 i16 i32 i64 i128 isize f32 f64 String Vec Option Result Box", kt)
+				} else if (lang == "nim") {
+					add_kw("addr and as asm bind block break case cast concept const continue converter defer discard distinct div do elif else end enum except export finally for from func if import in include interface is isnot iterator let macro method mixin mod nil not notin object of or out proc ptr raise ref return shl shr static template try tuple type using var when while xor yield true false", kw)
+					add_kw("int int8 int16 int32 int64 uint uint8 uint16 uint32 uint64 float float32 float64 bool char string cstring pointer seq array openArray", kt)
+				} else if (lang == "py") {
+					add_kw("and as assert async await break class continue def del elif else except False finally for from global if import in is lambda None nonlocal not or pass raise return True try while with yield", kw)
+					add_kw("int float str bool list dict set tuple bytes object", kt)
+				} else if (lang == "sh") {
+					add_kw("if then else elif fi case esac for while until do done in function select time coproc return exit break continue local export readonly unset shift trap set", kw)
+					add_kw("echo printf read test cd pwd ls rm cp mv mkdir awk sed grep sort cut tr wc cat head tail git make", kt)
+				}
+			}
+			function hl(s,    n, i, c, c2, out, tok, q, j) {
+				if (lang == "") return esc(s)
+				n = length(s)
+				out = ""
+				i = 1
+				if (in_blk) {
+					j = index(s, "*/")
+					if (j == 0) {
+						return "<span class=\"c\">" esc(s) "</span>"
+					}
+					out = "<span class=\"c\">" esc(substr(s, 1, j + 1)) "</span>"
+					in_blk = 0
+					i = j + 2
+				}
+				if (lang == "c" && i == 1 && s ~ /^[[:space:]]*#/) {
+					return "<span class=\"cp\">" esc(s) "</span>"
+				}
+				while (i <= n) {
+					c = substr(s, i, 1)
+					c2 = (i < n) ? substr(s, i, 2) : ""
+					if ((lang == "c" || lang == "rs") && c2 == "//") {
+						out = out "<span class=\"c\">" esc(substr(s, i)) "</span>"
+						break
+					}
+					if ((lang == "c" || lang == "rs") && c2 == "/*") {
+						j = index(substr(s, i + 2), "*/")
+						if (j == 0) {
+							out = out "<span class=\"c\">" esc(substr(s, i)) "</span>"
+							in_blk = 1
+							break
+						}
+						out = out "<span class=\"c\">" esc(substr(s, i, j + 3)) "</span>"
+						i += j + 3
+						continue
+					}
+					if ((lang == "py" || lang == "sh" || lang == "nim") && c == "#") {
+						out = out "<span class=\"c\">" esc(substr(s, i)) "</span>"
+						break
+					}
+					if (c == "\"" || (c == "'"\''" && lang != "rs")) {
+						q = c
+						j = i + 1
+						while (j <= n) {
+							if (substr(s, j, 1) == "\\") { j += 2; continue }
+							if (substr(s, j, 1) == q) { j++; break }
+							j++
+						}
+						out = out "<span class=\"s\">" esc(substr(s, i, j - i)) "</span>"
+						i = j
+						continue
+					}
+					if (c ~ /[A-Za-z_]/) {
+						j = i + 1
+						while (j <= n && substr(s, j, 1) ~ /[A-Za-z0-9_]/) j++
+						tok = substr(s, i, j - i)
+						if (tok in kw) out = out "<span class=\"k\">" esc(tok) "</span>"
+						else if (tok in kt) out = out "<span class=\"kt\">" esc(tok) "</span>"
+						else out = out esc(tok)
+						i = j
+						continue
+					}
+					if (c ~ /[0-9]/ && (i == 1 || substr(s, i - 1, 1) !~ /[A-Za-z0-9_]/)) {
+						j = i + 1
+						while (j <= n && substr(s, j, 1) ~ /[0-9A-Fa-fxXoObBuUiIfFlL_.]/) j++
+						out = out "<span class=\"m\">" esc(substr(s, i, j - i)) "</span>"
+						i = j
+						continue
+					}
+					out = out esc(c)
+					i++
+				}
+				return out
+			}
 			{
-				line = $0
-				gsub(/&/, "\\&amp;", line)
-				gsub(/</, "\\&lt;", line)
-				gsub(/>/, "\\&gt;", line)
-				gsub(/"/, "\\&quot;", line)
-				printf "<span class=\"line\"><span class=\"ln\" id=\"%d\"><a class=\"lnlinks\" href=\"#%d\">%d</a></span><span class=\"cl\">%s</span></span>\n", NR, NR, NR, line
+				printf "<span class=\"line\"><span class=\"ln\" id=\"%d\"><a class=\"lnlinks\" href=\"#%d\">%d</a></span><span class=\"cl\">%s</span></span>\n", NR, NR, NR, hl($0)
 			}'
 			printf '</code></pre>\n'
 		fi

@@ -80,6 +80,7 @@ render_header() {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${_title}</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="${SITE_NAME} commits" href="/atom.xml">
   <link rel="stylesheet" href="/main.css">
   <link rel="stylesheet" href="/syntax.css">
 </head>

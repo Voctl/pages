@@ -34,6 +34,7 @@
   white-space: pre;
 }
 
+/* Diffs */
 .chroma .gi {
   color: #000000;
   background-color: #ddffdd;
@@ -58,3 +59,11 @@
   color: #666666;
   font-style: italic;
 }
+
+/* Source syntax (srcdump.net / github-classic palette) */
+.chroma .k  { color: #000000; font-weight: bold; }
+.chroma .kt { color: #445588; font-weight: bold; }
+.chroma .s  { color: #dd1144; }
+.chroma .m  { color: #009999; }
+.chroma .c  { color: #888877; font-style: italic; }
+.chroma .cp { color: #667788; font-weight: bold; }
