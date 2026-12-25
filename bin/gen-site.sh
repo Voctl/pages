@@ -145,8 +145,6 @@ EOF
 			esc_desc=$(html_escape_str "$desc")
 		fi
 		stars_text=$(format_stars_text "$tstars" "$gh_stars" "$cb_stars" "$gh_exists" "$cb_exists")
-		def_sbr=$(sanitize_ref "$default_branch")
-		[ -z "$def_sbr" ] && def_sbr="main"
 
 		forge_nav=""
 		if [ "$gh_exists" = "1" ] && [ "$gh_url" != "-" ]; then
@@ -170,14 +168,7 @@ EOF
             </div>
             <div class="repo-desc">${esc_desc}</div>
           </div>
-          <nav class="repo-links">
-            <span>
-              <a href="/${slug}/">summary</a> |
-              <a href="/${slug}/tree/${def_sbr}/index.html">tree</a> |
-              <a href="/${slug}/logs/${def_sbr}/index.html">commits</a> |
-              <a href="/${slug}/branches.html">branches</a> |
-              <a href="/${slug}/tags.html">tags</a>
-            </span>
+          <nav class="repo-links repo-links-forges">
             <span>${forge_nav}</span>
           </nav>
         </div>

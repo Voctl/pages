@@ -616,6 +616,10 @@ footer {
   display: inline;
 }
 
+.repo-links-forges {
+  justify-content: flex-end;
+}
+
 .muted {
   opacity: 0.58;
 }
