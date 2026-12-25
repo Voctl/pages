@@ -690,8 +690,10 @@ grep '^[0-9]* blob ' "$tmp_tree/all_entries.txt" | while IFS= read -r line; do
 
 	_is_bin=0
 	if [ "$_is_too_big" -eq 0 ]; then
-		# Check for NUL bytes in first 8KB
-		if git -C "$bare" cat-file -p "$bsha" | head -c 8192 | LC_ALL=C grep -q "$(printf '\000')" 2>/dev/null; then
+		# Check for NUL bytes in first 8KB (POSIX-safe: compare byte count with/without NUL)
+		_head_bytes=$(git -C "$bare" cat-file -p "$bsha" | head -c 8192 | wc -c | tr -d ' ')
+		_nonul_bytes=$(git -C "$bare" cat-file -p "$bsha" | head -c 8192 | LC_ALL=C tr -d '\000' | wc -c | tr -d ' ')
+		if [ "$_head_bytes" != "$_nonul_bytes" ]; then
 			_is_bin=1
 		fi
 	fi
@@ -790,7 +792,7 @@ EOF
 						out = out "<span class=\"c\">" esc(substr(s, i)) "</span>"
 						break
 					}
-					if (c == "\"" || (c == "'"\''" && lang != "rs")) {
+					if (c == "\"" || (c == "\047" && lang != "rs")) {
 						q = c
 						j = i + 1
 						while (j <= n) {
