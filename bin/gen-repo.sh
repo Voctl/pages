@@ -134,6 +134,18 @@ EOF
 			render_footer "$gen_at"
 		} > "$out/$_path"
 	done
+	{
+		cat <<EOF
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>${SITE_NAME}/${esc_name} — commits</title>
+  <id>${SITE_URL}/${slug}/atom.xml</id>
+  <link href="${SITE_URL}/${slug}/atom.xml" rel="self" type="application/atom+xml"/>
+  <link href="${SITE_URL}/${slug}/" rel="alternate" type="text/html"/>
+  <updated>$(date -u '+%Y-%m-%dT%H:%M:%SZ')</updated>
+</feed>
+EOF
+	} > "$out/atom.xml"
 	exit 0
 fi
 
@@ -147,6 +159,43 @@ printf '%s\t%s\n' "$total_commits_def" "$last_change" > "$CACHE_DIR/repo_stats/$
 # Collect recent commits for global /commits/ feed
 git -C "$bare" log -n 40 --format="%at	%cs	${slug}	${name}	%H	%h	%an	%s" "$default_branch" \
 	> "$CACHE_DIR/global_commits/${slug}.tsv"
+
+# Generate per-repository Atom feed (/<slug>/atom.xml)
+{
+	_r_upd=$(git -C "$bare" log -1 --format='%at' "$default_branch" | awk '{ print strftime("%Y-%m-%dT%H:%M:%SZ", $1 + 0, 1) }')
+	[ -z "$_r_upd" ] && _r_upd=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+	cat <<EOF
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>${SITE_NAME}/${esc_name} — commits</title>
+  <subtitle>$(html_escape_str "$plain_desc")</subtitle>
+  <id>${SITE_URL}/${slug}/atom.xml</id>
+  <link href="${SITE_URL}/${slug}/atom.xml" rel="self" type="application/atom+xml"/>
+  <link href="${SITE_URL}/${slug}/" rel="alternate" type="text/html"/>
+  <updated>${_r_upd}</updated>
+EOF
+	git -C "$bare" log -n 30 --format='%at	%H	%h	%an	%s' "$default_branch" | awk -F'\t' -v url="$SITE_URL" -v slug="$slug" -v rname="$name" '
+	function esc(s) {
+		gsub(/&/, "\\&amp;", s)
+		gsub(/</, "\\&lt;", s)
+		gsub(/>/, "\\&gt;", s)
+		gsub(/"/, "\\&quot;", s)
+		return s
+	}
+	{
+		iso = strftime("%Y-%m-%dT%H:%M:%SZ", $1 + 0, 1)
+		link = url "/" slug "/commits/" $2 ".html"
+		print "  <entry>"
+		print "    <title>[" $3 "] " esc($5) "</title>"
+		print "    <id>" link "</id>"
+		print "    <link href=\"" link "\" rel=\"alternate\" type=\"text/html\"/>"
+		print "    <updated>" iso "</updated>"
+		print "    <author><name>" esc($4) "</name></author>"
+		print "    <summary type=\"text\">" esc(rname " (" $3 "): " $5) "</summary>"
+		print "  </entry>"
+	}'
+	printf '</feed>\n'
+} > "$out/atom.xml"
 
 # ============================================================
 # 1. Generate EVERY individual commit page (fast single awk pass)

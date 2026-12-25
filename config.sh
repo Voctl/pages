@@ -8,6 +8,7 @@ SITE_DESC="${SITE_DESC:-systems programming, operating systems, low-level softwa
 SITE_LOCATION="${SITE_LOCATION:-azerbaijan}"
 SITE_WORK="${SITE_WORK:-void linux / C}"
 SITE_URL="${SITE_URL:-https://voctl.codeberg.page}"
+SITE_EMAIL="${SITE_EMAIL:-denisgulmd@proton.me}"
 SITE_FOOTER="${SITE_FOOTER:-powered by git, awk & sh}"
 
 # Repos never overwritten on Codeberg by mirror.sh (space-separated, case-insensitive)

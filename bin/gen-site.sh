@@ -101,6 +101,7 @@ fi
             <p>currently working on <a href="/kh9/">kh9 / khazar</a> (a 64-bit operating system from scratch) and small compilers, tools and math projects.</p>
             <p class="mono text-sm">/* less abstraction. more understanding. */</p>
             <ul class="user-links-list">
+              <li>patches / contact: <a href="mailto:${SITE_EMAIL}">${SITE_EMAIL}</a></li>
               <li><a href="https://github.com/${GH_USER}" rel="noopener">github.com/${GH_USER}</a></li>
               <li><a href="https://codeberg.org/${CB_USER}" rel="noopener">codeberg.org/${CB_USER}</a></li>
               <li><a href="https://gitlab.com/denisgulmd" rel="noopener">gitlab.com/denisgulmd</a></li>
@@ -311,6 +312,7 @@ EOF
       <p>denis gulmammadov — systems programming, operating systems, compilers, and low-level C from azerbaijan.</p>
       <h2>links</h2>
       <ul>
+        <li><a href="mailto:${SITE_EMAIL}">${SITE_EMAIL}</a> (patches / contact)</li>
         <li><a href="https://github.com/${GH_USER}" rel="noopener">github.com/${GH_USER}</a></li>
         <li><a href="https://codeberg.org/${CB_USER}" rel="noopener">codeberg.org/${CB_USER}</a></li>
         <li><a href="https://gitlab.com/denisgulmd" rel="noopener">gitlab.com/denisgulmd</a></li>

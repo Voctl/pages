@@ -173,7 +173,9 @@ render_repo_top() {
       |
       <a${_a_br} href="/${_slug}/branches.html">branches</a>
       |
-      <a${_a_tag} href="/${_slug}/tags.html">tags</a>${_forge_links}
+      <a${_a_tag} href="/${_slug}/tags.html">tags</a>
+      |
+      <a href="/${_slug}/atom.xml">atom</a>${_forge_links}
     </nav>
   </div>
 EOF
