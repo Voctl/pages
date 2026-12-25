@@ -1,0 +1,15 @@
+/*
+ *    (\(\
+ *   ( -.-)   voctl.codeberg.page
+ *   o_(")(")
+ */
+
+author:   denis gulmammadov (voctl)
+location: azerbaijan
+stack:    POSIX sh, git, make, awk, curl, jq, plain html/css
+js:       0 bytes
+fonts:    EB Garamond + IBM Plex Mono (self-hosted)
+design:   modeled after srcdump.net/shrub
+
+"When in doubt, use brute force." — Ken Thompson
+"Less abstraction. More understanding."

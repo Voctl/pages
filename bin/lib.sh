@@ -116,7 +116,7 @@ EOF
 	fi
 	cat <<EOF
     <p id="site_owner" class="muted">updated ${_gen_at}</p>
-    <p class="glenda-wrap"><a class="glenda-link" href="https://9p.io/plan9/glenda.html" title="glenda, the plan 9 bunny" rel="noopener"><img class="glenda-egg" src="/glenda.jpg" alt="glenda"></a></p>
+    <p class="glenda-wrap"><a class="glenda-link" href="https://9p.io/plan9/glenda.html" title="glenda, the plan 9 bunny" rel="noopener"><img class="glenda-egg" src="/glenda.jpg" alt="glenda"></a><a class="pi-egg" href="/humans.txt" title="π">&pi;</a></p>
   </footer>
 </body>
 </html>

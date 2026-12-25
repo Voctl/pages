@@ -1,0 +1,7 @@
+# robots.txt — welcome, polite crawlers.
+# please do not index /dev/null or /proc/kcore.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://voctl.codeberg.page/atom.xml

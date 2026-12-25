@@ -347,7 +347,27 @@ EOF
 } > "$PUBLIC_DIR/about/index.html"
 
 # ============================================================
-# 5. Atom feed (/atom.xml)
+# 5. 404 page (/404.html)
+# ============================================================
+{
+	render_header "404 - ${SITE_TITLE}" ""
+	cat <<EOF
+  <nav id="site_path">
+    <div id="site_link"><a href="/">${SITE_NAME}</a> / 404</div>
+  </nav>
+  <main class="action-index">
+    <div class="box root-about-box">
+      <h1>ENOENT (2)</h1>
+      <p class="mono">open: no such file or directory.</p>
+      <p>looks like that path does not exist on this tree. <a href="/"><code>cd /</code></a></p>
+    </div>
+  </main>
+EOF
+	render_footer "$gen_at" "$site_stats"
+} > "$PUBLIC_DIR/404.html"
+
+# ============================================================
+# 6. Atom feed (/atom.xml)
 # ============================================================
 feed_updated=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
 {
