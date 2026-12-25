@@ -540,14 +540,6 @@ footer {
   margin: 0.25rem 0;
 }
 
-.user-stats {
-  margin-top: 0.85rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid #7689b3;
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.78rem;
-}
-
 .user-repos-column {
   float: right;
   width: 49%;
@@ -663,15 +655,6 @@ footer {
 .index-table td {
   padding: 0.48rem 0.55rem 0.48rem 0;
   vertical-align: baseline;
-}
-
-.index-col-rank {
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8rem;
-  width: 2.5rem;
-  text-align: right;
-  padding-right: 0.7rem;
-  white-space: nowrap;
 }
 
 .index-col-name {

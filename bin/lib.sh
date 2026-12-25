@@ -187,11 +187,11 @@ format_stars_text() {
 	_ghe="$4"
 	_cbe="$5"
 	if [ "$_ghe" = "1" ] && [ "$_cbe" = "1" ]; then
-		printf '★ %s (gh:%s cb:%s)' "$_tot" "$_ghs" "$_cbs"
+		printf '%s (%s+%s)' "$_tot" "$_ghs" "$_cbs"
 	elif [ "$_ghe" = "1" ]; then
-		printf '★ %s (gh:%s)' "$_tot" "$_ghs"
+		printf '%s (gh)' "$_tot"
 	else
-		printf '★ %s (cb:%s)' "$_tot" "$_cbs"
+		printf '%s (cb)' "$_tot"
 	fi
 }
 

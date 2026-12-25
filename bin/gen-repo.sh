@@ -965,7 +965,7 @@ EOF
 	done
 	cat <<EOF
         <div class="summary-commit-row text-sm">
-          <a href="/${slug}/logs/${def_sbr}/index.html">view all ${total_commits_def} commits &rarr;</a>
+          <a href="/${slug}/logs/${def_sbr}/index.html">all ${total_commits_def} commits</a>
         </div>
       </div>
     </div>

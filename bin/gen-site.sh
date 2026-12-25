@@ -104,13 +104,9 @@ fi
               <li><a href="https://github.com/${GH_USER}" rel="noopener">github.com/${GH_USER}</a></li>
               <li><a href="https://codeberg.org/${CB_USER}" rel="noopener">codeberg.org/${CB_USER}</a></li>
               <li><a href="https://gitlab.com/denisgulmd" rel="noopener">gitlab.com/denisgulmd</a></li>
-              <li><a href="/table/">flat ranked table</a> &middot; <a href="/commits/">recent commits</a> &middot; <a href="/atom.xml">atom</a> &middot; <a href="/about/">about</a></li>
+              <li><a href="/table/">table</a> &middot; <a href="/commits/">commits</a> &middot; <a href="/atom.xml">atom</a> &middot; <a href="/about/">about</a></li>
             </ul>
           </section>
-
-          <div class="user-stats">
-            ${home_stats}
-          </div>
         </div>
       </section>
 
@@ -192,7 +188,7 @@ EOF
     </div>
   </main>
 EOF
-	render_footer "$gen_at" "$site_stats"
+	render_footer "$gen_at"
 } > "$PUBLIC_DIR/index.html"
 
 # ============================================================
@@ -205,27 +201,23 @@ EOF
     <div id="site_link"><a href="/">${SITE_NAME}</a> / table</div>
   </nav>
   <main class="action-index">
-    <p class="text-sm mt-0 mb">${table_lead}</p>
     <table class="index-table">
       <thead>
         <tr>
-          <th class="index-col-rank">#</th>
           <th>repository</th>
-          <th>stars</th>
           <th>description</th>
+          <th>stars</th>
           <th>forges</th>
-          <th class="index-col-when">updated</th>
+          <th class="index-col-when">last change</th>
         </tr>
       </thead>
       <tbody>
 EOF
-	rank=0
 	while IFS="$TAB" read -r slug name desc tstars gh_stars cb_stars gh_exists cb_exists gh_url cb_url gh_clone cb_clone default_branch is_fork mirror updated; do
 		[ -z "$slug" ] && continue
 		if [ "${SHOW_ONLY_MIRRORED:-1}" = "1" ] && { [ "$mirror" != "1" ] || [ ! -d "$PUBLIC_DIR/${slug}" ]; }; then
 			continue
 		fi
-		rank=$((rank + 1))
 		esc_name=$(html_escape_str "$name")
 		if [ "$desc" = "-" ] || [ -z "$desc" ]; then
 			esc_desc='<span class="muted">-</span>'
@@ -254,10 +246,9 @@ EOF
 		fi
 		cat <<EOF
         <tr>
-          <td class="index-col-rank">${rank}</td>
           <td class="index-col-name">${_nlink}</td>
-          <td class="index-col-stars">${stars_text}</td>
           <td class="index-col-desc">${esc_desc}</td>
+          <td class="index-col-stars">${stars_text}</td>
           <td class="index-col-forges">${_f}</td>
           <td class="index-col-when">${_last}</td>
         </tr>
@@ -268,7 +259,7 @@ EOF
     </table>
   </main>
 EOF
-	render_footer "$gen_at" "$site_stats"
+	render_footer "$gen_at"
 } > "$PUBLIC_DIR/table/index.html"
 
 # ============================================================
@@ -281,7 +272,7 @@ EOF
     <div id="site_link"><a href="/">${SITE_NAME}</a> / commits</div>
   </nav>
   <main class="root-commits-shell">
-    <p class="text-sm mt-0 mb">latest ${GLOBAL_COMMITS} commits across all indexed repositories (<a href="/atom.xml">atom feed</a>).</p>
+    <p class="text-sm mt-0 mb"><a href="/atom.xml">atom.xml</a></p>
     <div class="box summary-commit-box">
 EOF
 	cat "$CACHE_DIR"/global_commits/*.tsv 2>/dev/null | sort -t"$TAB" -k1,1nr | head -n "$GLOBAL_COMMITS" | \
@@ -302,7 +293,7 @@ EOF
     </div>
   </main>
 EOF
-	render_footer "$gen_at" "$site_stats"
+	render_footer "$gen_at"
 } > "$PUBLIC_DIR/commits/index.html"
 
 # ============================================================
@@ -343,7 +334,7 @@ EOF
     </div>
   </main>
 EOF
-	render_footer "$gen_at" "$site_stats"
+	render_footer "$gen_at"
 } > "$PUBLIC_DIR/about/index.html"
 
 # ============================================================
@@ -363,7 +354,7 @@ EOF
     </div>
   </main>
 EOF
-	render_footer "$gen_at" "$site_stats"
+	render_footer "$gen_at"
 } > "$PUBLIC_DIR/404.html"
 
 # ============================================================
