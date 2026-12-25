@@ -317,19 +317,17 @@ EOF
   <main class="action-index">
     <div class="box root-about-box">
       <h1>about</h1>
-      <p>i'm denis gulmammadov, a software developer from azerbaijan interested in systems programming, operating systems, computer architecture, programming languages, mathematics, and low-level software.</p>
-      <p>i primarily work with C and enjoy exploring how computers work beneath the abstractions. i prefer simple designs, understandable implementations, and tools that do one thing well.</p>
-      <p>i'm also interested in AI systems, particularly CPU-based LLM inference, performance optimization, and the interaction between software and hardware.</p>
+      <p>denis gulmammadov — systems programming, operating systems, compilers, and low-level C from azerbaijan.</p>
       <h2>links</h2>
       <ul>
         <li><a href="https://github.com/${GH_USER}" rel="noopener">github.com/${GH_USER}</a></li>
         <li><a href="https://codeberg.org/${CB_USER}" rel="noopener">codeberg.org/${CB_USER}</a></li>
         <li><a href="https://gitlab.com/denisgulmd" rel="noopener">gitlab.com/denisgulmd</a></li>
+        <li><a href="/atom.xml">atom.xml</a></li>
       </ul>
-      <h2>how this site is built</h2>
-      <p>this site is generated statically using POSIX <code>sh</code>, <code>git</code>, <code>make</code>, <code>awk</code>, <code>curl</code>, and <code>jq</code>. no javascript, no frameworks, no database.</p>
-      <p>this site displays a curated allowlist of original projects (<code>${MIRROR_ALLOWLIST}</code>), discovered from github and codeberg, mirrored in full (every commit, branch, and tag; never shallow) to codeberg, ranked by combined star count, and rendered with complete paginated commit history and individual commit diffs. repositories present on both forges are grouped into a single entry showing both star counts separately.</p>
-      <p>unlisted repositories are excluded from mirroring and omitted from the index to keep the site focused and well within codeberg's 750 mib quota.</p>
+      <h2>this site</h2>
+      <p>static html/css generated with POSIX <code>sh</code>, <code>git</code>, <code>make</code>, <code>awk</code>, <code>curl</code>, and <code>jq</code>. zero javascript.</p>
+      <p>mirrored projects (<code>${MIRROR_ALLOWLIST}</code>) keep full git history, branches, tags, and commit diffs, ranked by combined github + codeberg stars.</p>
       <div class="badges-row">
         <a href="https://www.openbsd.org/" rel="noopener"><img src="/badges/openbsd.gif" width="88" height="31" alt="OpenBSD"></a>
         <a href="https://www.freebsd.org/" rel="noopener"><img src="/badges/freebsd.gif" width="88" height="31" alt="FreeBSD"></a>
