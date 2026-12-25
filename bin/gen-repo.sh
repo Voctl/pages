@@ -207,7 +207,7 @@ commit_hdr_html=$(
 commit_ftr_html=$(render_footer "$gen_at")
 
 git -c core.quotepath=false -C "$bare" log --all --date-order --no-color -M \
-	--pretty=format:'@@VOCTL_HDR@@%x09%H%x09%h%x09%P%x09%an%x09%ai%x09%D%x09%s%n%b%n@@VOCTL_ENDMSG@@' \
+	--pretty=format:'@@VOCTL_HDR@@%x09%H%x09%h%x09%P%x09%an%x09%ai%x09%D%x09%s%x09%ae%x09%aD%n%b%n@@VOCTL_ENDMSG@@' \
 	--cc -p \
 | awk \
 	-v outdir="$out/commits" \
@@ -243,10 +243,21 @@ function flush_file_block(    k) {
 	cur_bin = 0
 	cur_buf = ""
 }
-function write_commit(    fn, p_html, r_html, k, n, arr, tot_add, tot_del, dl, cext) {
+function write_commit(    fn, pfn, p_html, r_html, k, n, arr, tot_add, tot_del, dl, cext) {
 	if (c_sha == "") return
 	flush_file_block()
 	fn = outdir "/" c_sha ".html"
+	pfn = outdir "/" c_sha ".patch"
+
+	print "From " c_sha " Mon Sep 17 00:00:00 2001" > pfn
+	print "From: " c_author " <" c_email ">" > pfn
+	print "Date: " c_rdate > pfn
+	print "Subject: [PATCH] " c_subj > pfn
+	print "" > pfn
+	if (c_body != "") print c_body > pfn
+	print "---" > pfn
+	if (raw_diff != "") printf "%s", raw_diff > pfn
+	close(pfn)
 
 	p_html = ""
 	if (c_parents != "") {
@@ -256,9 +267,9 @@ function write_commit(    fn, p_html, r_html, k, n, arr, tot_add, tot_del, dl, c
 			if (k > 1) p_html = p_html ", "
 			p_html = p_html "<a class=\"mono\" href=\"/" slug "/commits/" arr[k] ".html\">" substr(arr[k], 1, 7) "</a>"
 		}
-		p_html = p_html "</div>"
+		p_html = p_html " &middot; <a class=\"mono\" href=\"/" slug "/commits/" c_sha ".patch\">patch</a></div>"
 	} else {
-		p_html = "<div><span class=\"muted\">root commit</span></div>"
+		p_html = "<div><span class=\"muted\">root commit</span> &middot; <a class=\"mono\" href=\"/" slug "/commits/" c_sha ".patch\">patch</a></div>"
 	}
 
 	r_html = ""
@@ -349,7 +360,11 @@ BEGIN {
 	c_date = hdr[5]
 	c_refs = hdr[6]
 	c_subj = hdr[7]
+	c_email = hdr[8]
+	c_rdate = hdr[9]
 	c_msg = c_subj
+	c_body = ""
+	raw_diff = ""
 	msg_started = 0
 	nfiles = 0
 	delete f_path; delete f_status; delete f_add; delete f_del; delete f_bin; delete f_lines
@@ -368,15 +383,18 @@ state == "msg" {
 	if ($0 != "" || msg_started) {
 		if (!msg_started) {
 			c_msg = c_msg "\n\n" $0
+			c_body = $0
 			msg_started = 1
 		} else {
 			c_msg = c_msg "\n" $0
+			c_body = c_body "\n" $0
 		}
 	}
 	next
 }
 
 state == "diff" {
+	raw_diff = raw_diff $0 "\n"
 	if ($0 ~ /^diff --git / || $0 ~ /^diff --cc / || $0 ~ /^diff --combined /) {
 		flush_file_block()
 		# Extract destination path
@@ -723,6 +741,13 @@ grep '^[0-9]* blob ' "$tmp_tree/all_entries.txt" | while IFS= read -r line; do
 
 	out_file="$out/tree/${def_sbr}/item/${fpath}.html"
 	mkdir -p "$(dirname -- "$out_file")"
+	raw_link=""
+	if [ "$bsz" != "-" ] && [ "$bsz" -le 2097152 ] 2>/dev/null; then
+		raw_file="$out/raw/${def_sbr}/${fpath}"
+		mkdir -p "$(dirname -- "$raw_file")"
+		git -C "$bare" cat-file -p "$bsha" > "$raw_file"
+		raw_link="<a class=\"mono\" href=\"/${slug}/raw/${def_sbr}/$(url_encode_path "$fpath")\">raw</a> &middot; "
+	fi
 	esc_fpath=$(html_escape_str "$fpath")
 	_parent_dir=$(dirname -- "$fpath")
 	if [ "$_parent_dir" = "." ]; then
@@ -754,7 +779,7 @@ grep '^[0-9]* blob ' "$tmp_tree/all_entries.txt" | while IFS= read -r line; do
   <main class="action-code">
     <div class="box sticky flex justify-between items-center gap flex-wrap mt-0">
       <div><a class="mono" href="/${slug}/tree/${def_sbr}/index.html">$(html_escape_str "$default_branch")</a> / <a class="mono" href="${_dir_url}">$(html_escape_str "$(basename -- "$_parent_dir")")</a> / <span class="mono font-bold">${esc_fpath}</span></div>
-      <div class="text-sm mono">${bsz} bytes</div>
+      <div class="text-sm mono">${raw_link}${bsz} bytes</div>
     </div>
 EOF
 		if [ "$_is_too_big" -eq 1 ]; then

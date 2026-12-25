@@ -21,13 +21,29 @@ fi
 
 gen_at=$(date -u '+%Y-%m-%d %H:%M UTC')
 
-rm -rf "$PUBLIC_DIR" "$CACHE_DIR/global_commits" "$CACHE_DIR/repo_stats"
-mkdir -p "$PUBLIC_DIR/table" "$PUBLIC_DIR/commits" "$PUBLIC_DIR/about" "$CACHE_DIR/global_commits" "$CACHE_DIR/repo_stats"
+mkdir -p "$PUBLIC_DIR/table" "$PUBLIC_DIR/commits" "$PUBLIC_DIR/about" "$CACHE_DIR/global_commits" "$CACHE_DIR/repo_stats" "$CACHE_DIR/stamps"
+rm -rf "$PUBLIC_DIR/table" "$PUBLIC_DIR/commits" "$PUBLIC_DIR/about"
+mkdir -p "$PUBLIC_DIR/table" "$PUBLIC_DIR/commits" "$PUBLIC_DIR/about"
+rm -f "$PUBLIC_DIR/index.html" "$PUBLIC_DIR/404.html" "$PUBLIC_DIR/atom.xml"
 
 # Copy static assets
 cp -a "$STATIC_DIR/." "$PUBLIC_DIR/"
 
-# Generate individual repository pages for all mirrored/local repos
+gen_sig=$(cat "$SCRIPT_DIR/gen-repo.sh" "$SCRIPT_DIR/lib.sh" "$ROOT_DIR/config.sh" | cksum | awk '{print $1 "-" $2}')
+
+# Remove stale repo directories no longer in allowlist
+for _d in "$PUBLIC_DIR"/*; do
+	[ -d "$_d" ] || continue
+	_bn=$(basename -- "$_d")
+	case "$_bn" in
+		table|commits|about|badges|fonts) continue ;;
+	esac
+	if ! is_in_list "$_bn" "$MIRROR_ALLOWLIST"; then
+		rm -rf "$_d" "$CACHE_DIR/stamps/${_bn}.stamp" "$CACHE_DIR/global_commits/${_bn}.tsv" "$CACHE_DIR/repo_stats/${_bn}.tsv"
+	fi
+done
+
+# Generate individual repository pages for all mirrored/local repos (incremental)
 TAB=$(printf '\t')
 repo_count=0
 generated_count=0
@@ -39,11 +55,20 @@ while IFS="$TAB" read -r slug name desc tstars gh_stars cb_stars gh_exists cb_ex
 	[ -z "$slug" ] && continue
 
 	if [ "$mirror" = "1" ] && [ -d "$REPOS_DIR/${slug}.git" ]; then
-		echo "[gen] $name (★$tstars = gh:$gh_stars + cb:$cb_stars)"
-		sh "$SCRIPT_DIR/gen-repo.sh" \
-			"$slug" "$name" "$desc" "$tstars" "$gh_stars" "$cb_stars" \
-			"$gh_exists" "$cb_exists" "$gh_url" "$cb_url" "$gh_clone" "$cb_clone" \
-			"$default_branch" "$is_fork" "$updated"
+		_refs=$(git -C "$REPOS_DIR/${slug}.git" show-ref 2>/dev/null | tr '\n' ';' || true)
+		_stamp="${gen_sig}|${name}|${desc}|${tstars}|${gh_stars}|${cb_stars}|${gh_url}|${cb_url}|${default_branch}|${_refs}"
+		_stamp_file="$CACHE_DIR/stamps/${slug}.stamp"
+		if [ "${REBUILD_ALL:-0}" != "1" ] && [ -f "$_stamp_file" ] && [ "$(cat "$_stamp_file")" = "$_stamp" ] && \
+		   [ -f "$PUBLIC_DIR/${slug}/index.html" ] && [ -f "$CACHE_DIR/global_commits/${slug}.tsv" ] && [ -f "$CACHE_DIR/repo_stats/${slug}.tsv" ]; then
+			echo "[cached] $name (★$tstars = gh:$gh_stars + cb:$cb_stars)"
+		else
+			echo "[gen] $name (★$tstars = gh:$gh_stars + cb:$cb_stars)"
+			sh "$SCRIPT_DIR/gen-repo.sh" \
+				"$slug" "$name" "$desc" "$tstars" "$gh_stars" "$cb_stars" \
+				"$gh_exists" "$cb_exists" "$gh_url" "$cb_url" "$gh_clone" "$cb_clone" \
+				"$default_branch" "$is_fork" "$updated"
+			printf '%s' "$_stamp" > "$_stamp_file"
+		fi
 		generated_count=$((generated_count + 1))
 		repo_count=$((repo_count + 1))
 		total_stars=$((total_stars + tstars))
