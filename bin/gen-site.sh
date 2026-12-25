@@ -107,10 +107,6 @@ fi
             <div class="user-profile-copy">
               <p class="repo-name">${SITE_NAME}</p>
               <div class="repo-desc">${SITE_DESC}</div>
-              <div class="user-meta-row">
-                <span>${SITE_LOCATION}</span>
-                <span>${SITE_WORK}</span>
-              </div>
             </div>
           </div>
 

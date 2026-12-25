@@ -527,16 +527,6 @@ footer {
   margin-bottom: 0.3rem;
 }
 
-.user-meta-row {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-top: 0.35rem;
-  font-size: 0.86rem;
-  font-style: italic;
-  opacity: 0.88;
-}
-
 .user-bio p:first-child {
   margin-top: 0.4rem;
 }
