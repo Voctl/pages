@@ -65,23 +65,6 @@ which runs on every push to `main`, every 6 hours on schedule, and via manual
 dispatch. It deploys `public/` directly to `https://voctl.codeberg.page/` using
 `https://codeberg.org/git-pages/action@v2`.
 
-### One-time Codeberg setup required
-
-1. **Enable Actions** on `voctl/pages`:
-   - Open `https://codeberg.org/voctl/pages/settings/units`
-   - Enable **Actions**.
-2. **Add mirror secret** (for automated GitHub → Codeberg full mirroring):
-   - Create a Codeberg Personal Access Token with `write:repository` and
-     `write:user` scopes (required to create new mirror repositories).
-   - In `voctl/pages` → **Settings → Actions → Secrets**, add:
-     - `CODEBERG_MIRROR_TOKEN`: your Codeberg token.
-   - *(Optional)* Add `GH_DISCOVERY_TOKEN` (public-read GitHub token) if you
-     ever hit unauthenticated GitHub API rate limits.
-3. **Verify `git-pages` works**:
-   - Trigger the **Mirror, Build and Deploy** workflow manually once from the
-     **Actions** tab and confirm `https://voctl.codeberg.page/` updates.
-
-### Fallback manual deployment (without Actions)
 
 If you prefer deploying without Forgejo Actions, build locally (`make build`),
 publish the contents of `public/` to the orphan `pages` branch of `voctl/pages`,
@@ -91,17 +74,14 @@ and ensure the `git-pages` webhook is enabled under **Settings → Webhooks**.
 
 Edit [`config.sh`](config.sh) or override variables via environment:
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `GH_USER` | `Voctl` | GitHub username |
-| `CB_USER` | `voctl` | Codeberg username |
-| `MIRROR_ALLOWLIST` | `kh9 fm2k pomo rat Proce rnn NimFileM http b58` | Space-separated allowlist of original repos to mirror & render |
-| `SHOW_ONLY_MIRRORED` | `1` | Show only mirrored projects on homepage and `/table/` (`0` shows all) |
-| `EXCLUDE_REPOS` | `pages` | Repos never overwritten by `mirror.sh` |
-| `ALLOWED_EXISTING_MIRRORS` | `kh9` | Pre-existing Codeberg repos verified as GH mirrors |
-| `LOG_PAGE_SIZE` | `100` | Commits per static log page |
-| `MAX_BLOB_BYTES` | `524288` | Max file size rendered inline |
-| `MAX_DIFF_LINES` | `4000` | Max diff lines rendered per commit page |
+`GH_USER`- GitHub username 
+`CB_USER`- Codeberg username 
+`MIRROR_ALLOWLIST`- Space-separated allowlist of original repos to mirror & render 
+`SHOW_ONLY_MIRRORED`- Show only mirrored projects on homepage and `/table/` (`0` shows all) 
+`ALLOWED_EXISTING_MIRRORS`- Pre-existing Codeberg repos verified as GH mirrors 
+`LOG_PAGE_SIZE`- Commits per static log page 
+`MAX_BLOB_BYTES`- Max file size rendered inline 
+`MAX_DIFF_LINES`- Max diff lines rendered per commit page 
 
 ## Note on stagit
 
