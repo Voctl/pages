@@ -92,11 +92,8 @@ render_header() {
       </div>
       <nav class="root-nav-tabs">
         <a${_c_idx} href="/">index</a>
-        |
         <a${_c_tbl} href="/table/">table</a>
-        |
         <a${_c_com} href="/commits/">commits</a>
-        |
         <a${_c_abt} href="/about/">about</a>
       </nav>
     </div>
@@ -148,10 +145,10 @@ render_repo_top() {
 
 	_forge_links=""
 	if [ "$_gh_url" != "-" ] && [ -n "$_gh_url" ]; then
-		_forge_links="${_forge_links} | <a href=\"$(html_escape_str "$_gh_url")\" rel=\"noopener\">github</a>"
+		_forge_links="${_forge_links}<a href=\"$(html_escape_str "$_gh_url")\" rel=\"noopener\">github</a>"
 	fi
 	if [ "$_cb_url" != "-" ] && [ -n "$_cb_url" ]; then
-		_forge_links="${_forge_links} | <a href=\"$(html_escape_str "$_cb_url")\" rel=\"noopener\">codeberg</a>"
+		_forge_links="${_forge_links}<a href=\"$(html_escape_str "$_cb_url")\" rel=\"noopener\">codeberg</a>"
 	fi
 
 	cat <<EOF
@@ -166,15 +163,10 @@ render_repo_top() {
   <div class="navs_wrapper">
     <nav class="navs">
       <a${_a_sum} href="/${_slug}/index.html">summary</a>
-      |
       <a${_a_tree} href="/${_slug}/tree/${_def_sbr}/index.html">tree</a>
-      |
       <a${_a_log} href="/${_slug}/logs/${_def_sbr}/index.html">log</a>
-      |
       <a${_a_br} href="/${_slug}/branches.html">branches</a>
-      |
       <a${_a_tag} href="/${_slug}/tags.html">tags</a>
-      |
       <a href="/${_slug}/atom.xml">atom</a>${_forge_links}
     </nav>
   </div>

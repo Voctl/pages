@@ -61,6 +61,7 @@ html {
   -moz-tab-size: 4;
   -o-tab-size: 4;
   tab-size: 4;
+  text-transform: lowercase;
 }
 
 body {
@@ -84,6 +85,7 @@ kbd,
 samp,
 pre {
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-transform: none;
 }
 
 code,
@@ -91,13 +93,15 @@ kbd,
 samp {
   font-size: 90%;
   padding: 0.025rem 0.3rem;
-  border: 1px solid #7689b3;
+  border: 0;
+  background-color: #f6f8fc;
 }
 
 pre {
-  border: 1px solid #7689b3;
+  border: 0;
   padding: 0.65rem;
   overflow-x: auto;
+  background-color: #f6f8fc;
 }
 
 pre > code {
@@ -146,7 +150,6 @@ header {
 
 #header {
   overflow: hidden;
-  border-bottom: 1px solid #7689b3;
   padding-bottom: 0.65rem;
 }
 
@@ -192,13 +195,22 @@ header {
 .root-nav-tabs a {
   display: inline;
   padding: 0;
+  margin-right: 0.9rem;
   font-size: 0.9rem;
   font-style: normal;
 }
 
-.root-nav-tabs a:hover,
-.root-nav-tabs .btn-active {
+.root-nav-tabs a:last-child {
+  margin-right: 0;
+}
+
+.root-nav-tabs a:hover {
   text-decoration: underline;
+}
+
+.root-nav-tabs .btn-active {
+  font-weight: bold;
+  text-decoration: none;
 }
 
 #site_path {
@@ -222,11 +234,16 @@ header {
 
 .navs a {
   font-style: normal;
+  margin-right: 0.55rem;
+}
+
+.navs a:last-child {
+  margin-right: 0;
 }
 
 .navs .btn-active {
   font-weight: bold;
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 p {
@@ -238,7 +255,6 @@ footer {
   text-align: center;
   margin: 2rem 0 1.5rem;
   padding-top: 0.75rem;
-  border-top: 1px solid #7689b3;
   font-size: 0.85rem;
   font-style: italic;
 }
@@ -359,8 +375,8 @@ footer {
 
 .box {
   margin: 1rem 0;
-  padding: 0.65rem;
-  border: 1px solid #7689b3;
+  padding: 0.65rem 0;
+  border: 0;
 }
 
 .box-flush {
@@ -368,7 +384,7 @@ footer {
 }
 
 .border-b {
-  border-bottom: 1px solid #7689b3;
+  border-bottom: 0;
 }
 
 .border-b:last-child {
@@ -481,7 +497,7 @@ footer {
 
 .user-profile-box {
   margin: 0;
-  padding: 0.75rem 0.85rem;
+  padding: 0;
 }
 
 .user-profile-head {
@@ -496,7 +512,6 @@ footer {
   margin-right: 0.85rem;
   object-fit: cover;
   display: block;
-  border: 1px solid #7689b3;
 }
 
 .user-profile-copy {
@@ -547,12 +562,12 @@ footer {
 
 .home-card {
   margin: 0;
-  padding: 0.55rem 0.7rem;
+  padding: 0;
   overflow: hidden;
 }
 
 .home-card-single {
-  margin-bottom: 0.8rem;
+  margin-bottom: 1.1rem;
 }
 
 .home-card-single:last-child {
@@ -587,8 +602,6 @@ footer {
   font-size: 0.72rem;
   font-style: normal;
   font-weight: normal;
-  border: 1px solid #7689b3;
-  padding: 0 0.25rem;
   margin-left: 0.35rem;
   vertical-align: middle;
 }
@@ -598,26 +611,6 @@ footer {
   line-height: 1.28;
   min-height: 1.3em;
   opacity: 0.92;
-}
-
-.repo-links {
-  clear: both;
-  margin-top: 0.55rem;
-  padding-top: 0.4rem;
-  border-top: 1px solid #7689b3;
-  font-size: 0.84rem;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.35rem 0.65rem;
-}
-
-.repo-links a {
-  display: inline;
-}
-
-.repo-links-forges {
-  justify-content: flex-end;
 }
 
 .muted {
@@ -644,12 +637,12 @@ footer {
   font-weight: normal;
   font-style: italic;
   padding: 0.55rem 0.55rem 0.55rem 0;
-  border-bottom: 1px solid #7689b3;
+  border-bottom: 0;
   white-space: nowrap;
 }
 
 .index-table tbody tr {
-  border-bottom: 1px solid #7689b3;
+  border-bottom: 0;
 }
 
 .index-table tbody tr:last-child {
@@ -696,19 +689,17 @@ footer {
 /* Commit log & pagination */
 .commit-entry {
   padding-bottom: 0.85rem;
-  border-bottom: 1px solid #7689b3;
 }
 
 .commit-entry:last-child {
-  border-bottom: 0;
   padding-bottom: 0;
 }
 
 .commit-entry pre {
   margin: 0.25rem 0 0;
   border: 0;
-  border-left: 2px solid #7689b3;
-  padding: 0.2rem 0 0.2rem 0.65rem;
+  background-color: #f6f8fc;
+  padding: 0.45rem 0.6rem;
 }
 
 .pagination {
@@ -719,8 +710,8 @@ footer {
   gap: 0.5rem;
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.8rem;
-  padding: 0.45rem 0.65rem;
-  border: 1px solid #7689b3;
+  padding: 0.45rem 0;
+  border: 0;
   margin: 0.8rem 0;
 }
 
@@ -745,8 +736,6 @@ footer {
 
 .markdown-body h1 {
   font-size: 1.25rem;
-  border-bottom: 1px solid #7689b3;
-  padding-bottom: 0.2rem;
 }
 
 .markdown-body h2 {
@@ -805,8 +794,7 @@ footer {
 .diff-header {
   margin: 0.9rem 0 0;
   padding: 0.35rem 0.6rem;
-  border: 1px solid #7689b3;
-  border-bottom: 0;
+  border: 0;
   background-color: #f6f8fc;
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.8rem;
@@ -847,7 +835,7 @@ footer {
 .diff-block {
   margin: 0 0 0.85rem;
   padding: 0.35rem 0;
-  border: 1px solid #7689b3;
+  border: 0;
   overflow-x: auto;
   font-size: 0.83rem;
   line-height: 1.22rem;

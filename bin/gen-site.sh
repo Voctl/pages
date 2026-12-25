@@ -98,11 +98,6 @@ fi
 {
 	render_header "${SITE_TITLE}" "index"
 	cat <<EOF
-  <nav id="site_path">
-    <div id="site_link">
-      <a href="/">${SITE_NAME}</a>
-    </div>
-  </nav>
   <main class="action-user">
     <div class="user-layout">
       <section class="user-panel">
@@ -121,7 +116,7 @@ fi
 
           <section class="user-bio">
             <h1>denis gulmammadov</h1>
-            <p>i am a 16-year-old software developer from azerbaijan. i work on operating systems, low-level software, compilers and math, mostly in C with some rust and nim.</p>
+            <p>i am a 16-year-old software developer from azerbaijan. i work on operating systems, low-level software, compilers and math, mostly in c with some rust and nim.</p>
             <p>currently working on <a href="/kh9/">kh9</a>, a 64-bit operating system written from scratch, plus small compilers, tools and math projects.</p>
             <ul class="user-links-list">
               <li>patches / contact: <a href="mailto:${SITE_EMAIL}">${SITE_EMAIL}</a></li>
@@ -146,18 +141,6 @@ EOF
 		fi
 		stars_text=$(format_stars_text "$tstars" "$gh_stars" "$cb_stars" "$gh_exists" "$cb_exists")
 
-		forge_nav=""
-		if [ "$gh_exists" = "1" ] && [ "$gh_url" != "-" ]; then
-			forge_nav="<a href=\"$(html_escape_str "$gh_url")\" rel=\"noopener\">github</a>"
-		fi
-		if [ "$cb_exists" = "1" ] && [ "$cb_url" != "-" ]; then
-			if [ -n "$forge_nav" ]; then
-				forge_nav="${forge_nav} | <a href=\"$(html_escape_str "$cb_url")\" rel=\"noopener\">codeberg</a>"
-			else
-				forge_nav="<a href=\"$(html_escape_str "$cb_url")\" rel=\"noopener\">codeberg</a>"
-			fi
-		fi
-
 		if [ "$mirror" = "1" ] && [ -d "$PUBLIC_DIR/${slug}" ]; then
 			cat <<EOF
         <div class="box home-card home-card-single">
@@ -168,16 +151,12 @@ EOF
             </div>
             <div class="repo-desc">${esc_desc}</div>
           </div>
-          <nav class="repo-links repo-links-forges">
-            <span>${forge_nav}</span>
-          </nav>
         </div>
 EOF
 		elif [ "${SHOW_ONLY_MIRRORED:-1}" != "1" ]; then
 			# Non-mirrored project: link directly to forge while keeping it ranked by stars
 			_primary_url="$gh_url"
 			[ "$_primary_url" = "-" ] && _primary_url="$cb_url"
-			_note="external only (not mirrored)"
 			_tag=""
 			[ "$is_fork" = "1" ] && _tag='<span class="repo-tag">fork</span>'
 			cat <<EOF
@@ -189,10 +168,6 @@ EOF
             </div>
             <div class="repo-desc">${esc_desc}</div>
           </div>
-          <nav class="repo-links">
-            <span class="muted">${_note}</span>
-            <span>${forge_nav}</span>
-          </nav>
         </div>
 EOF
 		fi
@@ -212,9 +187,6 @@ EOF
 {
 	render_header "table - ${SITE_TITLE}" "table"
 	cat <<EOF
-  <nav id="site_path">
-    <div id="site_link"><a href="/">${SITE_NAME}</a> / table</div>
-  </nav>
   <main class="action-index">
     <table class="index-table">
       <thead>
@@ -283,9 +255,6 @@ EOF
 {
 	render_header "commits - ${SITE_TITLE}" "commits"
 	cat <<EOF
-  <nav id="site_path">
-    <div id="site_link"><a href="/">${SITE_NAME}</a> / commits</div>
-  </nav>
   <main class="root-commits-shell">
     <p class="text-sm mt-0 mb"><a href="/atom.xml">atom.xml</a></p>
     <div class="box summary-commit-box">
@@ -317,13 +286,10 @@ EOF
 {
 	render_header "about - ${SITE_TITLE}" "about"
 	cat <<EOF
-  <nav id="site_path">
-    <div id="site_link"><a href="/">${SITE_NAME}</a> / about</div>
-  </nav>
   <main class="action-index">
     <div class="box root-about-box">
       <h1>about</h1>
-      <p>denis gulmammadov, azerbaijan. i work on operating systems, compilers, and low-level software, mostly in C.</p>
+      <p>denis gulmammadov, azerbaijan. i work on operating systems, compilers, and low-level software, mostly in c.</p>
       <h2>links</h2>
       <ul>
         <li><a href="mailto:${SITE_EMAIL}">${SITE_EMAIL}</a> (patches / contact)</li>
@@ -334,7 +300,7 @@ EOF
       </ul>
       <h2>this site</h2>
       <p>static html/css generated with POSIX <code>sh</code>, <code>git</code>, <code>make</code>, <code>awk</code>, <code>curl</code>, and <code>jq</code>. zero javascript.</p>
-      <p>mirrored projects (<code>${MIRROR_ALLOWLIST}</code>) keep full git history, branches, tags, and commit diffs, ranked by combined github + codeberg stars.</p>
+      <p>mirrored projects (<code>$(printf '%s' "$MIRROR_ALLOWLIST" | tr '[:upper:]' '[:lower:]')</code>) keep full git history, branches, tags, and commit diffs, ranked by combined github + codeberg stars.</p>
       <div class="badges-row">
         <a href="https://www.openbsd.org/" rel="noopener"><img src="/badges/openbsd.gif" width="88" height="31" alt="OpenBSD"></a>
         <a href="https://www.freebsd.org/" rel="noopener"><img src="/badges/freebsd.gif" width="88" height="31" alt="FreeBSD"></a>
@@ -359,9 +325,6 @@ EOF
 {
 	render_header "404 - ${SITE_TITLE}" ""
 	cat <<EOF
-  <nav id="site_path">
-    <div id="site_link"><a href="/">${SITE_NAME}</a> / 404</div>
-  </nav>
   <main class="action-index">
     <div class="box root-about-box">
       <h1>404</h1>
@@ -403,12 +366,12 @@ EOF
 		iso = strftime("%Y-%m-%dT%H:%M:%SZ", ts, 1)
 		link = url "/" cslug "/commits/" csha ".html"
 		print "  <entry>"
-		print "    <title>[" esc(cname) " " cshort "] " esc(csubj) "</title>"
+		print "    <title>[" esc(tolower(cname)) " " cshort "] " esc(tolower(csubj)) "</title>"
 		print "    <id>" link "</id>"
 		print "    <link href=\"" link "\" rel=\"alternate\" type=\"text/html\"/>"
 		print "    <updated>" iso "</updated>"
 		print "    <author><name>" esc(cauth) "</name></author>"
-		print "    <summary type=\"text\">" esc(site "/" cname " (" cshort "): " csubj) "</summary>"
+		print "    <summary type=\"text\">" esc(tolower(site "/" cname " (" cshort "): " csubj)) "</summary>"
 		print "  </entry>"
 	}'
 	printf '</feed>\n'
