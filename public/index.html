@@ -1,10 +1,15 @@
 <!doctype html>
+<!--
+   (\(  ( -.-)   glenda says: less abstraction, more understanding.
+  o_(")(")
+-->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>voctl</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="voctl commits" href="/atom.xml">
   <link rel="stylesheet" href="/main.css">
   <link rel="stylesheet" href="/syntax.css">
 </head>
@@ -41,28 +46,23 @@
               <div class="repo-desc">systems programming, operating systems, low-level software</div>
               <div class="user-meta-row">
                 <span>azerbaijan</span>
-                <span>C</span>
+                <span>void linux / C</span>
               </div>
             </div>
           </div>
 
           <section class="user-bio">
             <h1>denis gulmammadov</h1>
-            <p>i am a 16-year-old software developer from azerbaijan working on systems programming, operating systems, programming languages, math and low-level software. mostly C, some rust and nim.</p>
-            <p>i prefer simple designs, small tools that do one thing well, and understanding how things actually work beneath the abstractions.</p>
-            <p>currently working on <a href="/kh9/">kh9 / khazar</a> (a 64-bit operating system from scratch) and small compilers, tools and math projects.</p>
-            <p class="mono text-sm">/* less abstraction. more understanding. */</p>
+            <p>i am a 16-year-old software developer from azerbaijan. i work on operating systems, low-level software, compilers and math, mostly in C with some rust and nim.</p>
+            <p>currently working on <a href="/kh9/">kh9</a>, a 64-bit operating system written from scratch, plus small compilers, tools and math projects.</p>
             <ul class="user-links-list">
+              <li>patches / contact: <a href="mailto:denisgulmd@proton.me">denisgulmd@proton.me</a></li>
               <li><a href="https://github.com/Voctl" rel="noopener">github.com/Voctl</a></li>
               <li><a href="https://codeberg.org/voctl" rel="noopener">codeberg.org/voctl</a></li>
               <li><a href="https://gitlab.com/denisgulmd" rel="noopener">gitlab.com/denisgulmd</a></li>
-              <li><a href="/table/">flat ranked table</a> &middot; <a href="/commits/">recent commits</a> &middot; <a href="/about/">about</a></li>
+              <li><a href="/table/">table</a> &middot; <a href="/commits/">commits</a> &middot; <a href="/atom.xml">atom</a> &middot; <a href="/about/">about</a></li>
             </ul>
           </section>
-
-          <div class="user-stats">
-            9 mirrored projects &middot; 6 on both forges &middot; ★ 79 total
-          </div>
         </div>
       </section>
 
@@ -71,9 +71,9 @@
           <div>
             <div class="repo-head">
               <p class="repo-name"><a href="/kh9/">voctl/kh9</a></p>
-              <span class="repo-stars">★ 51 (gh:50 cb:1)</span>
+              <span class="repo-stars">51 (50+1)</span>
             </div>
-            <div class="repo-desc">A free and open-source 64-bit operating system written from scratch, focused on simplicity, education, and understanding how computers work from the ground up by amista denis</div>
+            <div class="repo-desc">A 64-bit operating system written from scratch in C and assembly. Boots via GRUB 2.</div>
           </div>
           <nav class="repo-links">
             <span>
@@ -90,9 +90,9 @@
           <div>
             <div class="repo-head">
               <p class="repo-name"><a href="/pomo/">voctl/pomo</a></p>
-              <span class="repo-stars">★ 6 (gh:6 cb:0)</span>
+              <span class="repo-stars">7 (6+1)</span>
             </div>
-            <div class="repo-desc">A lightweight, free and open-source Pomodoro timer built for developers, makers, and anyone who values simplicity.</div>
+            <div class="repo-desc">A small terminal Pomodoro timer in C with i3status integration.</div>
           </div>
           <nav class="repo-links">
             <span>
@@ -109,7 +109,7 @@
           <div>
             <div class="repo-head">
               <p class="repo-name"><a href="/nimfilem/">voctl/NimFileM</a></p>
-              <span class="repo-stars">★ 5 (gh:5)</span>
+              <span class="repo-stars">6 (5+1)</span>
             </div>
             <div class="repo-desc">It is a File Manager which is  writed with Nim programming language.It is work in terminal and it is so fast.</div>
           </div>
@@ -121,16 +121,16 @@
               <a href="/nimfilem/branches.html">branches</a> |
               <a href="/nimfilem/tags.html">tags</a>
             </span>
-            <span><a href="https://github.com/Voctl/NimFileM" rel="noopener">github</a></span>
+            <span><a href="https://github.com/Voctl/NimFileM" rel="noopener">github</a> | <a href="https://codeberg.org/voctl/NimFileM" rel="noopener">codeberg</a></span>
           </nav>
         </div>
         <div class="box home-card home-card-single">
           <div>
             <div class="repo-head">
               <p class="repo-name"><a href="/fm2k/">voctl/fm2k</a></p>
-              <span class="repo-stars">★ 4 (gh:4 cb:0)</span>
+              <span class="repo-stars">4 (4+0)</span>
             </div>
-            <div class="repo-desc">lightweight gui file manager written in nim + nigui. no electron.</div>
+            <div class="repo-desc">A GUI file manager written in Nim, styled as a classic Windows 2000 Explorer.</div>
           </div>
           <nav class="repo-links">
             <span>
@@ -147,7 +147,7 @@
           <div>
             <div class="repo-head">
               <p class="repo-name"><a href="/rnn/">voctl/rnn</a></p>
-              <span class="repo-stars">★ 4 (gh:4 cb:0)</span>
+              <span class="repo-stars">4 (4+0)</span>
             </div>
             <div class="repo-desc">RNN's Not Noq. A mathematical programming language for dependent type theory, iam tryin to write in Rust.</div>
           </div>
@@ -166,9 +166,9 @@
           <div>
             <div class="repo-head">
               <p class="repo-name"><a href="/proce/">voctl/Proce</a></p>
-              <span class="repo-stars">★ 3 (gh:3 cb:0)</span>
+              <span class="repo-stars">3 (3+0)</span>
             </div>
-            <div class="repo-desc">ProcLens is a lightweight, terminal-based process monitor that reads /proc directly — no libraries, no bullshit.</div>
+            <div class="repo-desc">A small terminal process viewer for Linux that reads /proc directly. ncurses, no other dependencies.</div>
           </div>
           <nav class="repo-links">
             <span>
@@ -185,7 +185,7 @@
           <div>
             <div class="repo-head">
               <p class="repo-name"><a href="/rat/">voctl/rat</a></p>
-              <span class="repo-stars">★ 3 (gh:3 cb:0)</span>
+              <span class="repo-stars">3 (3+0)</span>
             </div>
             <div class="repo-desc">the rust clone of &quot;cat&quot;</div>
           </div>
@@ -204,7 +204,7 @@
           <div>
             <div class="repo-head">
               <p class="repo-name"><a href="/http/">voctl/http</a></p>
-              <span class="repo-stars">★ 2 (gh:2)</span>
+              <span class="repo-stars">2 (2+0)</span>
             </div>
             <div class="repo-desc">http server in C from stratch</div>
           </div>
@@ -216,14 +216,14 @@
               <a href="/http/branches.html">branches</a> |
               <a href="/http/tags.html">tags</a>
             </span>
-            <span><a href="https://github.com/Voctl/http" rel="noopener">github</a></span>
+            <span><a href="https://github.com/Voctl/http" rel="noopener">github</a> | <a href="https://codeberg.org/voctl/http" rel="noopener">codeberg</a></span>
           </nav>
         </div>
         <div class="box home-card home-card-single">
           <div>
             <div class="repo-head">
               <p class="repo-name"><a href="/b58/">voctl/b58</a></p>
-              <span class="repo-stars">★ 1 (gh:1)</span>
+              <span class="repo-stars">1 (1+0)</span>
             </div>
             <div class="repo-desc">stack based very simple bytecode virtual machine</div>
           </div>
@@ -235,7 +235,7 @@
               <a href="/b58/branches.html">branches</a> |
               <a href="/b58/tags.html">tags</a>
             </span>
-            <span><a href="https://github.com/Voctl/b58" rel="noopener">github</a></span>
+            <span><a href="https://github.com/Voctl/b58" rel="noopener">github</a> | <a href="https://codeberg.org/voctl/b58" rel="noopener">codeberg</a></span>
           </nav>
         </div>
       </section>
@@ -243,8 +243,8 @@
   </main>
   <footer id="site_owner_wrapper">
     <p id="site_owner">powered by git, awk & sh</p>
-    <p id="site_owner" class="muted">9 mirrored projects (6 on both forges) &middot; 79 combined stars</p>
-    <p id="site_owner" class="muted">updated 2026-12-24 23:59 UTC</p>
+    <p id="site_owner" class="muted">updated 2026-12-25 16:29 UTC</p>
+    <p class="glenda-wrap"><a class="glenda-link" href="https://9p.io/plan9/glenda.html" title="glenda, the plan 9 bunny" rel="noopener"><img class="glenda-egg" src="/glenda.jpg" alt="glenda"></a><a class="pi-egg" href="/humans.txt" title="π">&pi;</a></p>
   </footer>
 </body>
 </html>

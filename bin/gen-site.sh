@@ -121,10 +121,8 @@ fi
 
           <section class="user-bio">
             <h1>denis gulmammadov</h1>
-            <p>i am a 16-year-old software developer from azerbaijan working on systems programming, operating systems, programming languages, math and low-level software. mostly C, some rust and nim.</p>
-            <p>i prefer simple designs, small tools that do one thing well, and understanding how things actually work beneath the abstractions.</p>
-            <p>currently working on <a href="/kh9/">kh9 / khazar</a> (a 64-bit operating system from scratch) and small compilers, tools and math projects.</p>
-            <p class="mono text-sm">/* less abstraction. more understanding. */</p>
+            <p>i am a 16-year-old software developer from azerbaijan. i work on operating systems, low-level software, compilers and math, mostly in C with some rust and nim.</p>
+            <p>currently working on <a href="/kh9/">kh9</a>, a 64-bit operating system written from scratch, plus small compilers, tools and math projects.</p>
             <ul class="user-links-list">
               <li>patches / contact: <a href="mailto:${SITE_EMAIL}">${SITE_EMAIL}</a></li>
               <li><a href="https://github.com/${GH_USER}" rel="noopener">github.com/${GH_USER}</a></li>
@@ -334,7 +332,7 @@ EOF
   <main class="action-index">
     <div class="box root-about-box">
       <h1>about</h1>
-      <p>denis gulmammadov — systems programming, operating systems, compilers, and low-level C from azerbaijan.</p>
+      <p>denis gulmammadov, azerbaijan. i work on operating systems, compilers, and low-level software, mostly in C.</p>
       <h2>links</h2>
       <ul>
         <li><a href="mailto:${SITE_EMAIL}">${SITE_EMAIL}</a> (patches / contact)</li>
@@ -375,9 +373,8 @@ EOF
   </nav>
   <main class="action-index">
     <div class="box root-about-box">
-      <h1>ENOENT (2)</h1>
-      <p class="mono">open: no such file or directory.</p>
-      <p>looks like that path does not exist on this tree. <a href="/"><code>cd /</code></a></p>
+      <h1>404</h1>
+      <p>no such file or directory. <a href="/">back to index</a></p>
     </div>
   </main>
 EOF
@@ -392,7 +389,7 @@ feed_updated=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
 	cat <<EOF
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>${SITE_NAME} — commits</title>
+  <title>${SITE_NAME} - commits</title>
   <subtitle>$(html_escape_str "$SITE_DESC")</subtitle>
   <id>${SITE_URL}/atom.xml</id>
   <link href="${SITE_URL}/atom.xml" rel="self" type="application/atom+xml"/>

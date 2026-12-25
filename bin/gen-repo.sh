@@ -138,7 +138,7 @@ EOF
 		cat <<EOF
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>${SITE_NAME}/${esc_name} — commits</title>
+  <title>${SITE_NAME}/${esc_name} - commits</title>
   <id>${SITE_URL}/${slug}/atom.xml</id>
   <link href="${SITE_URL}/${slug}/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="${SITE_URL}/${slug}/" rel="alternate" type="text/html"/>
@@ -167,7 +167,7 @@ git -C "$bare" log -n 40 --format="%at	%cs	${slug}	${name}	%H	%h	%an	%s" "$defau
 	cat <<EOF
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>${SITE_NAME}/${esc_name} — commits</title>
+  <title>${SITE_NAME}/${esc_name} - commits</title>
   <subtitle>$(html_escape_str "$plain_desc")</subtitle>
   <id>${SITE_URL}/${slug}/atom.xml</id>
   <link href="${SITE_URL}/${slug}/atom.xml" rel="self" type="application/atom+xml"/>
