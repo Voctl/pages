@@ -34,12 +34,12 @@ jobs:
           make mirror-ci
           make site
 
-     - name: Deploy to Codeberg Pages
-     uses: https://codeberg.org/git-pages/action@v2
+      - name: Deploy to Codeberg Pages
+        uses: https://codeberg.org/git-pages/action@v2
         with:
-            site: https://voctl.codeberg.page/
-            token: ${{ forge.token }}
-            source: public/
-            pretty-urls: false
-            strict: true
-            comment: ${{ forge.sha }}
+          site: https://voctl.codeberg.page/
+          token: ${{ forge.token }}
+          source: public/
+          pretty-urls: false
+          strict: true
+          comment: ${{ forge.sha }}
