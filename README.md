@@ -38,7 +38,7 @@ make mirror
 deploy
 ------
 
-`.forgejo/workflows/deploy.yml` runs on push to `main` and every 6 hours,
+`.github/workflows/deploy.yml` runs on push to `main` and every 6 hours,
 mirroring allowlisted repos (when `CODEBERG_MIRROR_TOKEN` is set in repository
 secrets) and uploading `public/` to Cloudflare Pages at
 `https://voctl.pages.dev/`.
