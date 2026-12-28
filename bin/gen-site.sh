@@ -116,7 +116,7 @@ fi
         <span aria-hidden="true">&middot;</span>
         <a class="os-link" href="https://derivelinux.org/" rel="noopener"><img src="/derive.jpg" alt="dérive"><span>dérive linux</span></a>
         <span aria-hidden="true">&middot;</span>
-        <a class="os-link" href="https://nim-lang.org/" rel="noopener"><span>nim</span></a>
+        <a class="os-link" href="https://nim-lang.org/" rel="noopener"><img src="/nim.png" alt="Nim"><span>nim</span></a>
       </p>
       <ul class="user-links-list">
         <li>patches / contact: <a href="mailto:${SITE_EMAIL}">${SITE_EMAIL}</a></li>
