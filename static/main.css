@@ -477,11 +477,14 @@ footer {
 
 /* Home */
 .action-user {
-  max-width: 56rem;
+  max-width: 70rem;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 3rem;
+  align-items: start;
 }
 
 .home-intro {
-  max-width: 42rem;
   margin-top: 0.65rem;
 }
 
@@ -531,7 +534,7 @@ footer {
 }
 
 .home-repos {
-  margin-top: 2rem;
+  margin-top: 0.65rem;
 }
 
 .home-repos h2 {
@@ -846,6 +849,14 @@ footer {
   .user-avatar-square {
     width: 4.5rem;
     height: 4.5rem;
+  }
+
+  .action-user {
+    display: block;
+  }
+
+  .home-repos {
+    margin-top: 2rem;
   }
 
   .summary-meta-key {
