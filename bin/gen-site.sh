@@ -110,11 +110,15 @@ fi
       <h1>denis gulmammadov</h1>
       <p>i write C, Rust, and Nim. mostly kernels, compilers, and small Unix tools.</p>
       <p>right now: <a href="/kh9/">kh9</a>, working toward a Unix-like operating system.</p>
+      <p class="os-links">
+        <a class="os-link" href="https://9p.io/plan9/" rel="noopener"><img src="/glenda.jpg" alt="Glenda"><span>plan 9</span></a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://www.haiku-os.org/" rel="noopener">haiku</a>
+      </p>
       <ul class="user-links-list">
         <li>patches / contact: <a href="mailto:${SITE_EMAIL}">${SITE_EMAIL}</a></li>
         <li><a href="https://github.com/${GH_USER}" rel="noopener">github.com/${GH_USER}</a></li>
         <li><a href="https://gitlab.com/denisgulmd" rel="noopener">gitlab.com/denisgulmd</a></li>
-        <li><a class="os-link" href="https://9p.io/plan9/" rel="noopener"><img src="/glenda.jpg" alt="Glenda"> plan 9</a> &middot; <a href="https://www.haiku-os.org/" rel="noopener">haiku</a></li>
         <li><a href="/table/">repos</a> &middot; <a href="/commits/">log</a> &middot; <a href="/about/">about</a></li>
       </ul>
     </section>
