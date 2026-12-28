@@ -30,16 +30,45 @@ jobs:
         env:
           CODEBERG_TOKEN: ${{ secrets.CODEBERG_MIRROR_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GH_DISCOVERY_TOKEN }}
+          SITE_URL: https://voctl.pages.dev
         run: |
           make mirror-ci
           make site
 
-      - name: Deploy to Codeberg Pages
-        uses: https://codeberg.org/git-pages/action@v2
-        with:
-          site: https://voctl.codeberg.page/
-          token: ${{ forge.token }}
-          source: public/
-          pretty-urls: false
-          strict: true
-          comment: ${{ forge.sha }}
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          NPM_CONFIG_FETCH_RETRIES: "5"
+          NPM_CONFIG_FETCH_RETRY_MINTIMEOUT: "20000"
+          NPM_CONFIG_FETCH_RETRY_MAXTIMEOUT: "120000"
+          NPM_CONFIG_YES: "true"
+        run: |
+          set -eu
+          projects_file="$(mktemp)"
+          trap 'rm -f "$projects_file"' EXIT
+
+          curl --fail --silent --show-error --retry 5 --retry-all-errors \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            -H "Content-Type: application/json" \
+            "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects" \
+            >"$projects_file"
+
+          if ! jq -e '.success and any(.result[]?; .name == "voctl")' "$projects_file" >/dev/null; then
+            curl --fail --silent --show-error --retry 5 --retry-all-errors \
+              -X POST \
+              -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+              -H "Content-Type: application/json" \
+              --data '{"name":"voctl","production_branch":"main"}' \
+              "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects" \
+              >/dev/null
+          fi
+
+          attempt=1
+          while ! npx wrangler@latest pages deploy public --project-name=voctl --branch=main; do
+            if [ "$attempt" -ge 3 ]; then
+              exit 1
+            fi
+            attempt=$((attempt + 1))
+            sleep 15
+          done

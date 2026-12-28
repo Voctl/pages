@@ -1,7 +1,7 @@
 voctl
 -----
 
-static personal site and git index for `voctl.codeberg.page`, built with
+static personal site and git index for `voctl.pages.dev`, built with
 POSIX `sh`, `git`, `make`, `awk`, `curl`, and `jq`. no javascript.
 
 design closely follows `srcdump.net/shrub`.
@@ -40,8 +40,8 @@ deploy
 
 `.forgejo/workflows/deploy.yml` runs on push to `main` and every 6 hours,
 mirroring allowlisted repos (when `CODEBERG_MIRROR_TOKEN` is set in repository
-secrets) and uploading `public/` to `https://voctl.codeberg.page/` via
-`https://codeberg.org/git-pages/action@v2`.
+secrets) and uploading `public/` to Cloudflare Pages at
+`https://voctl.pages.dev/`.
 
 config
 ------
