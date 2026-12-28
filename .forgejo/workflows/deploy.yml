@@ -41,4 +41,4 @@ jobs:
           source: public/
           pretty-urls: false
           strict: true
-          comment: ${{ forgejo.sha }}
+          comment: ${{ forge.sha }}
