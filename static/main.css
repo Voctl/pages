@@ -176,15 +176,6 @@ header {
   text-decoration: none;
 }
 
-.brand-sub {
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.78rem;
-  font-weight: normal;
-  font-style: normal;
-  color: #7689b3;
-  margin-left: 0.5rem;
-}
-
 .root-nav-tabs {
   clear: both;
   width: 100%;
@@ -484,20 +475,14 @@ footer {
   margin: 1.15rem 0 0.4rem;
 }
 
-/* Home / Shrub user layout */
-.user-layout {
-  overflow: hidden;
+/* Home */
+.action-user {
+  max-width: 56rem;
+}
+
+.home-intro {
+  max-width: 42rem;
   margin-top: 0.65rem;
-}
-
-.user-panel {
-  float: left;
-  width: 48%;
-}
-
-.user-profile-box {
-  margin: 0;
-  padding: 0;
 }
 
 .user-profile-head {
@@ -545,23 +530,21 @@ footer {
   margin: 0.25rem 0;
 }
 
-.user-repos-column {
-  float: right;
-  width: 49%;
+.home-repos {
+  margin-top: 2rem;
 }
 
-.home-card {
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
+.home-repos h2 {
+  margin-bottom: 0.25rem;
 }
 
-.home-card-single {
-  margin-bottom: 1.1rem;
+.home-repo {
+  padding: 0.75rem 0;
+  border-top: 1px solid #dfe4ec;
 }
 
-.home-card-single:last-child {
-  margin-bottom: 0;
+.home-repo:last-child {
+  border-bottom: 1px solid #dfe4ec;
 }
 
 .repo-head {
@@ -601,6 +584,20 @@ footer {
   line-height: 1.28;
   min-height: 1.3em;
   opacity: 0.92;
+}
+
+.os-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.os-link img {
+  width: 1.35rem;
+  height: 1.35rem;
+  object-fit: cover;
+  opacity: 0.72;
+  vertical-align: middle;
 }
 
 .muted {
@@ -844,20 +841,6 @@ footer {
 
   header {
     margin: 0.5rem auto;
-  }
-
-  .user-layout {
-    overflow: visible;
-  }
-
-  .user-panel,
-  .user-repos-column {
-    float: none;
-    width: 100%;
-  }
-
-  .user-panel {
-    margin-bottom: 1rem;
   }
 
   .user-avatar-square {

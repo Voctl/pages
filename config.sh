@@ -5,7 +5,7 @@ CB_USER="${CB_USER:-voctl}"
 SITE_NAME="${SITE_NAME:-voctl}"
 SITE_TITLE="${SITE_TITLE:-voctl}"
 SITE_DESC="${SITE_DESC:-c, unix tools, and operating systems}"
-SITE_URL="${SITE_URL:-https://voctl.codeberg.page}"
+SITE_URL="${SITE_URL:-https://voctl.pages.dev}"
 SITE_EMAIL="${SITE_EMAIL:-denisgulmd@proton.me}"
 
 # Repos never overwritten on Codeberg by mirror.sh (space-separated, case-insensitive)
@@ -18,7 +18,7 @@ ALLOWED_EXISTING_MIRRORS="${ALLOWED_EXISTING_MIRRORS:-kh9}"
 # (complete Git history, branches, tags) and render as static repo pages.
 # All other discovered public repositories still appear in the ranked index
 # with direct links to GitHub/Codeberg, without being cloned or mirrored.
-MIRROR_ALLOWLIST="${MIRROR_ALLOWLIST:-kh9 fm2k pomo rat Proce rnn NimFileM http b58 ungnu}"
+MIRROR_ALLOWLIST="${MIRROR_ALLOWLIST:-kh9 pomo Proce b58 ungnu}"
 
 # 1 = display ONLY mirrored repositories on the homepage and /table/
 # 0 = display all discovered repositories (including non-mirrored external links)

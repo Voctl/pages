@@ -1,8 +1,4 @@
 <!doctype html>
-<!--
-   (\(  ( -.-)   glenda says: less abstraction, more understanding.
-  o_(")(")
--->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -17,139 +13,85 @@
   <header id="header">
     <div class="root-header-shell">
       <div id="got_link">
-        <a class="brand" href="/">voctl<span class="brand-sub">/src</span></a>
+        <a class="brand" href="/">voctl</a>
       </div>
       <nav class="root-nav-tabs">
         <a class="btn-active" href="/">index</a>
         <a href="/table/">repos</a>
-        <a href="/commits/">commits</a>
-        <a href="/about/">about</a>
+        <a href="/commits/">log</a>
+		<a href="/about/">about</a>
       </nav>
     </div>
   </header>
   <main class="action-user">
-    <div class="user-layout">
-      <section class="user-panel">
-        <div class="box user-profile-box">
-          <div class="user-profile-head">
-            <img class="user-avatar-square" src="/profile.png" alt="voctl">
-            <div class="user-profile-copy">
-              <p class="repo-name">voctl</p>
-              <div class="repo-desc">c, unix tools, and operating systems</div>
-            </div>
-          </div>
-
-          <section class="user-bio">
-            <h1>denis gulmammadov</h1>
-            <p>i write C, Rust, and Nim. mostly kernels, compilers, and small Unix tools.</p>
-            <p>right now: <a href="/kh9/">kh9</a>, a 64-bit operating system written from scratch.</p>
-            <ul class="user-links-list">
-              <li>patches / contact: <a href="mailto:denisgulmd@proton.me">denisgulmd@proton.me</a></li>
-              <li><a href="https://github.com/Voctl" rel="noopener">github.com/Voctl</a></li>
-              <li><a href="https://codeberg.org/voctl" rel="noopener">codeberg.org/voctl</a></li>
-              <li><a href="https://gitlab.com/denisgulmd" rel="noopener">gitlab.com/denisgulmd</a></li>
-              <li><a href="/table/">repos</a> &middot; <a href="/commits/">commits</a> &middot; <a href="/about/">about</a></li>
-            </ul>
-          </section>
+    <section class="home-intro">
+      <div class="user-profile-head">
+        <img class="user-avatar-square" src="/profile.png" alt="voctl">
+        <div class="user-profile-copy">
+          <p class="repo-name">voctl</p>
+          <div class="repo-desc">c, unix tools, and operating systems</div>
         </div>
-      </section>
+      </div>
+      <h1>denis gulmammadov</h1>
+      <p>i write C, Rust, and Nim. mostly kernels, compilers, and small Unix tools.</p>
+      <p>right now: <a href="/kh9/">kh9</a>, working toward a Unix-like operating system.</p>
+      <ul class="user-links-list">
+        <li>patches / contact: <a href="mailto:denisgulmd@proton.me">denisgulmd@proton.me</a></li>
+        <li><a href="https://github.com/Voctl" rel="noopener">github.com/Voctl</a></li>
+        <li><a href="https://gitlab.com/denisgulmd" rel="noopener">gitlab.com/denisgulmd</a></li>
+        <li><a class="os-link" href="https://9p.io/plan9/" rel="noopener"><img src="/glenda.jpg" alt="Glenda"> plan 9</a> &middot; <a href="https://www.haiku-os.org/" rel="noopener">haiku</a></li>
+        <li><a href="/table/">repos</a> &middot; <a href="/commits/">log</a> &middot; <a href="/about/">about</a></li>
+      </ul>
+    </section>
 
-      <section class="user-repos-column">
-        <div class="box home-card home-card-single">
+    <section class="home-repos">
+      <h2>repositories</h2>
+		<article class="home-repo">
           <div>
             <div class="repo-head">
-              <p class="repo-name"><a href="/kh9/">voctl/kh9</a></p>
-              <span class="repo-stars">51 (50+1)</span>
+              <p class="repo-name"><a href="/kh9/">kh9</a></p>
+              <span class="repo-stars">51 stars</span>
             </div>
             <div class="repo-desc">A 64-bit operating system written from scratch in C and assembly. Boots via GRUB 2.</div>
           </div>
-        </div>
-        <div class="box home-card home-card-single">
+        </article>
+		<article class="home-repo">
           <div>
             <div class="repo-head">
-              <p class="repo-name"><a href="/pomo/">voctl/pomo</a></p>
-              <span class="repo-stars">7 (6+1)</span>
+              <p class="repo-name"><a href="/pomo/">pomo</a></p>
+              <span class="repo-stars">7 stars</span>
             </div>
             <div class="repo-desc">A small terminal Pomodoro timer in C with i3status integration.</div>
           </div>
-        </div>
-        <div class="box home-card home-card-single">
+        </article>
+		<article class="home-repo">
           <div>
             <div class="repo-head">
-              <p class="repo-name"><a href="/nimfilem/">voctl/NimFileM</a></p>
-              <span class="repo-stars">6 (5+1)</span>
-            </div>
-            <div class="repo-desc">It is a File Manager which is  writed with Nim programming language.It is work in terminal and it is so fast.</div>
-          </div>
-        </div>
-        <div class="box home-card home-card-single">
-          <div>
-            <div class="repo-head">
-              <p class="repo-name"><a href="/fm2k/">voctl/fm2k</a></p>
-              <span class="repo-stars">4 (4+0)</span>
-            </div>
-            <div class="repo-desc">A GUI file manager written in Nim, styled as a classic Windows 2000 Explorer.</div>
-          </div>
-        </div>
-        <div class="box home-card home-card-single">
-          <div>
-            <div class="repo-head">
-              <p class="repo-name"><a href="/rnn/">voctl/rnn</a></p>
-              <span class="repo-stars">4 (4+0)</span>
-            </div>
-            <div class="repo-desc">RNN's Not Noq. A mathematical programming language for dependent type theory, iam tryin to write in Rust.</div>
-          </div>
-        </div>
-        <div class="box home-card home-card-single">
-          <div>
-            <div class="repo-head">
-              <p class="repo-name"><a href="/proce/">voctl/Proce</a></p>
-              <span class="repo-stars">3 (3+0)</span>
+              <p class="repo-name"><a href="/proce/">Proce</a></p>
+              <span class="repo-stars">3 stars</span>
             </div>
             <div class="repo-desc">A small terminal process viewer for Linux that reads /proc directly. ncurses, no other dependencies.</div>
           </div>
-        </div>
-        <div class="box home-card home-card-single">
+        </article>
+		<article class="home-repo">
           <div>
             <div class="repo-head">
-              <p class="repo-name"><a href="/rat/">voctl/rat</a></p>
-              <span class="repo-stars">3 (3+0)</span>
-            </div>
-            <div class="repo-desc">the rust clone of &quot;cat&quot;</div>
-          </div>
-        </div>
-        <div class="box home-card home-card-single">
-          <div>
-            <div class="repo-head">
-              <p class="repo-name"><a href="/http/">voctl/http</a></p>
-              <span class="repo-stars">2 (2+0)</span>
-            </div>
-            <div class="repo-desc">http server in C from stratch</div>
-          </div>
-        </div>
-        <div class="box home-card home-card-single">
-          <div>
-            <div class="repo-head">
-              <p class="repo-name"><a href="/b58/">voctl/b58</a></p>
-              <span class="repo-stars">1 (1+0)</span>
-            </div>
-            <div class="repo-desc">stack based very simple bytecode virtual machine</div>
-          </div>
-        </div>
-        <div class="box home-card home-card-single">
-          <div>
-            <div class="repo-head">
-              <p class="repo-name"><a href="/ungnu/">voctl/ungnu</a></p>
-              <span class="repo-stars">1 (gh)</span>
+              <p class="repo-name"><a href="/ungnu/">ungnu</a></p>
+              <span class="repo-stars">2 stars</span>
             </div>
             <div class="repo-desc">Write C once. Depend on less.</div>
           </div>
-        </div>
-      </section>
-    </div>
+        </article>
+		<article class="home-repo">
+          <div>
+            <div class="repo-head">
+              <p class="repo-name"><a href="/b58/">b58</a></p>
+              <span class="repo-stars">1 star</span>
+            </div>
+            <div class="repo-desc">stack based very simple bytecode virtual machine</div>
+          </div>
+        </article>
+    </section>
   </main>
-  <footer id="site_owner_wrapper">
-    <p id="site_owner" class="muted">updated 2026-12-28 05:24 UTC</p>
-  </footer>
 </body>
 </html>

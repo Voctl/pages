@@ -70,17 +70,10 @@ else
 fi
 stars_text=$(format_stars_text "$total_stars" "$gh_stars" "$cb_stars" "$gh_exists" "$cb_exists")
 
-# Clone URL display
-clone_html=""
-if [ "$cb_clone" != "-" ] && [ -n "$cb_clone" ]; then
-	clone_html="$(html_escape_str "$cb_clone")"
-fi
+# GitHub clone URL display
+clone_html="-"
 if [ "$gh_clone" != "-" ] && [ -n "$gh_clone" ]; then
-	if [ -n "$clone_html" ]; then
-		clone_html="${clone_html}<br>$(html_escape_str "$gh_clone")"
-	else
-		clone_html="$(html_escape_str "$gh_clone")"
-	fi
+	clone_html="$(html_escape_str "$gh_clone")"
 fi
 [ -z "$clone_html" ] && clone_html="-"
 
@@ -88,13 +81,6 @@ fi
 forge_html=""
 if [ "$gh_url" != "-" ] && [ -n "$gh_url" ]; then
 	forge_html="<a href=\"$(html_escape_str "$gh_url")\" rel=\"noopener\">github</a>"
-fi
-if [ "$cb_url" != "-" ] && [ -n "$cb_url" ]; then
-	if [ -n "$forge_html" ]; then
-		forge_html="${forge_html} <a href=\"$(html_escape_str "$cb_url")\" rel=\"noopener\">codeberg</a>"
-	else
-		forge_html="<a href=\"$(html_escape_str "$cb_url")\" rel=\"noopener\">codeberg</a>"
-	fi
 fi
 [ -z "$forge_html" ] && forge_html="-"
 
@@ -104,16 +90,16 @@ if [ "$has_commits" -eq 0 ]; then
 	: > "$CACHE_DIR/global_commits/${slug}.tsv"
 
 	{
-		render_header "${SITE_NAME}/${slug}" ""
+		render_header "${slug}" ""
 		render_repo_top "$slug" "$name" "summary" "$def_sbr" "summary" "$gh_url" "$cb_url"
 		cat <<EOF
   <main class="action-readme">
     <div class="box summary-meta-box">
-      <div class="summary-meta-row border-b"><span class="summary-meta-key">name</span><span class="summary-meta-val">${SITE_NAME}/${esc_name}</span></div>
+      <div class="summary-meta-row border-b"><span class="summary-meta-key">name</span><span class="summary-meta-val">${esc_name}</span></div>
       <div class="summary-meta-row border-b"><span class="summary-meta-key">description</span><span class="summary-meta-val">${esc_desc}</span></div>
       <div class="summary-meta-row border-b"><span class="summary-meta-key">stars</span><span class="summary-meta-val mono">${stars_text}</span></div>
       <div class="summary-meta-row border-b"><span class="summary-meta-key">commits</span><span class="summary-meta-val mono">0</span></div>
-      <div class="summary-meta-row border-b"><span class="summary-meta-key">forges</span><span class="summary-meta-val">${forge_html}</span></div>
+      <div class="summary-meta-row border-b"><span class="summary-meta-key">source</span><span class="summary-meta-val">${forge_html}</span></div>
       <div class="summary-meta-row"><span class="summary-meta-key">clone url</span><div class="summary-meta-clone">${clone_html}</div></div>
     </div>
     <div class="box"><span class="muted">empty repository (no commits yet)</span></div>
@@ -128,7 +114,7 @@ EOF
 		_sec="${_rest%%:*}"
 		_nav="${_rest#*:}"
 		{
-			render_header "${_sec} - ${SITE_NAME}/${slug}" ""
+			render_header "${_sec} - ${slug}" ""
 			render_repo_top "$slug" "$name" "$_sec" "$def_sbr" "$_nav" "$gh_url" "$cb_url"
 			printf '  <main><div class="box"><span class="muted">empty repository</span></div></main>\n'
 			render_footer "$gen_at"
@@ -138,7 +124,7 @@ EOF
 		cat <<EOF
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>${SITE_NAME}/${slug} - commits</title>
+  <title>${slug} - commits</title>
   <id>${SITE_URL}/${slug}/atom.xml</id>
   <link href="${SITE_URL}/${slug}/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="${SITE_URL}/${slug}/" rel="alternate" type="text/html"/>
@@ -167,7 +153,7 @@ git -C "$bare" log -n 40 --format="%at	%cs	${slug}	${name}	%H	%h	%an	%s" "$defau
 	cat <<EOF
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>${SITE_NAME}/${slug} - commits</title>
+  <title>${slug} - commits</title>
   <subtitle>$(html_escape_str "$plain_desc")</subtitle>
   <id>${SITE_URL}/${slug}/atom.xml</id>
   <link href="${SITE_URL}/${slug}/atom.xml" rel="self" type="application/atom+xml"/>
@@ -201,7 +187,7 @@ EOF
 # 1. Generate EVERY individual commit page (fast single awk pass)
 # ============================================================
 commit_hdr_html=$(
-	render_header "commit - ${SITE_NAME}/${slug}" ""
+	render_header "commit - ${slug}" ""
 	render_repo_top "$slug" "$name" "commit" "$def_sbr" "log" "$gh_url" "$cb_url"
 )
 commit_ftr_html=$(render_footer "$gen_at")
@@ -285,7 +271,6 @@ function write_commit(    fn, pfn, p_html, r_html, k, n, arr, tot_add, tot_del, 
 
 	cext = ""
 	if (gh_url != "-" && gh_url != "") cext = cext "<a href=\"" esc(gh_url) "\" rel=\"noopener\">github</a>"
-	if (cb_url != "-" && cb_url != "") cext = cext "<a href=\"" esc(cb_url) "\" rel=\"noopener\">codeberg</a>"
 
 	print "<!doctype html>" > fn
 	print "<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" > fn
@@ -294,7 +279,7 @@ function write_commit(    fn, pfn, p_html, r_html, k, n, arr, tot_add, tot_del, 
 	print "<link rel=\"stylesheet\" href=\"/main.css\"><link rel=\"stylesheet\" href=\"/syntax.css\">" > fn
 	print "</head><body>" > fn
 	print "<header id=\"header\"><div class=\"root-header-shell\"><div id=\"got_link\"><a class=\"brand\" href=\"/\">" esc(site_name) "<span class=\"brand-sub\">/src</span></a></div>" > fn
-	print "<nav class=\"root-nav-tabs\"><a href=\"/\">index</a> <a href=\"/table/\">table</a> <a href=\"/commits/\">commits</a> <a href=\"/about/\">about</a></nav></div></header>" > fn
+	print "<nav class=\"root-nav-tabs\"><a href=\"/\">index</a> <a href=\"/table/\">repos</a> <a href=\"/commits/\">log</a> <a href=\"/about/\">about</a></nav></div></header>" > fn
 	print "<nav id=\"site_path\"><div id=\"site_link\"><a href=\"/\">" esc(site_name) "</a> / <a href=\"/" slug "/index.html\">" esc(tolower(repo_name)) "</a> / commit</div></nav>" > fn
 	print "<div class=\"navs_wrapper\"><nav class=\"navs\"><a href=\"/" slug "/index.html\">summary</a> <a href=\"/" slug "/tree/" def_sbr "/index.html\">tree</a> <a class=\"btn-active\" href=\"/" slug "/logs/" def_sbr "/index.html\">log</a> <a href=\"/" slug "/branches.html\">branches</a> <a href=\"/" slug "/tags.html\">tags</a>" cext "</nav></div>" > fn
 
@@ -329,8 +314,6 @@ function write_commit(    fn, pfn, p_html, r_html, k, n, arr, tot_add, tot_del, 
 			print "<div class=\"box text-sm\">diff output truncated at " max_diff " lines to keep this static page lightweight." > fn
 			if (gh_url != "-" && gh_url != "") {
 				print " view full diff on <a href=\"" esc(gh_url) "/commit/" c_sha "\" rel=\"noopener\">github</a>." > fn
-			} else if (cb_url != "-" && cb_url != "") {
-				print " view full diff on <a href=\"" esc(cb_url) "/commit/" c_sha "\" rel=\"noopener\">codeberg</a>." > fn
 			}
 			print "</div>" > fn
 		}
@@ -513,13 +496,12 @@ git -C "$bare" for-each-ref --sort=-committerdate --format='%(refname:short)' re
 		cur_fn = fn
 		cext = ""
 		if (gh_url != "-" && gh_url != "") cext = cext "<a href=\"" esc(gh_url) "\" rel=\"noopener\">github</a>"
-		if (cb_url != "-" && cb_url != "") cext = cext "<a href=\"" esc(cb_url) "\" rel=\"noopener\">codeberg</a>"
 		pager = render_pager(p)
 		print "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" > fn
 		print "<title>log - " esc(site_name) "/" esc(slug) "@" tolower(esc(br)) (p > 1 ? " (page " p ")" : "") "</title>" > fn
 		print "<link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\"><link rel=\"stylesheet\" href=\"/main.css\"><link rel=\"stylesheet\" href=\"/syntax.css\"></head><body>" > fn
 		print "<header id=\"header\"><div class=\"root-header-shell\"><div id=\"got_link\"><a class=\"brand\" href=\"/\">" esc(site_name) "<span class=\"brand-sub\">/src</span></a></div>" > fn
-		print "<nav class=\"root-nav-tabs\"><a href=\"/\">index</a> <a href=\"/table/\">table</a> <a href=\"/commits/\">commits</a> <a href=\"/about/\">about</a></nav></div></header>" > fn
+		print "<nav class=\"root-nav-tabs\"><a href=\"/\">index</a> <a href=\"/table/\">repos</a> <a href=\"/commits/\">log</a> <a href=\"/about/\">about</a></nav></div></header>" > fn
 		print "<nav id=\"site_path\"><div id=\"site_link\"><a href=\"/\">" esc(site_name) "</a> / <a href=\"/" slug "/index.html\">" esc(tolower(repo_name)) "</a> / log</div></nav>" > fn
 		print "<div class=\"navs_wrapper\"><nav class=\"navs\"><a href=\"/" slug "/index.html\">summary</a> <a href=\"/" slug "/tree/" def_sbr "/index.html\">tree</a> <a class=\"btn-active\" href=\"/" slug "/logs/" sbr "/index.html\">log</a> <a href=\"/" slug "/branches.html\">branches</a> <a href=\"/" slug "/tags.html\">tags</a>" cext "</nav></div>" > fn
 		print "<main class=\"action-commits\"><div class=\"group-2\">" > fn
@@ -562,7 +544,7 @@ done
 # 3. Generate branches.html & tags.html
 # ============================================================
 {
-	render_header "branches - ${SITE_NAME}/${slug}" ""
+	render_header "branches - ${slug}" ""
 	render_repo_top "$slug" "$name" "branches" "$def_sbr" "branches" "$gh_url" "$cb_url"
 	printf '  <main class="action-branches">\n    <div class="box box-flush mt-0">\n'
 	git -C "$bare" for-each-ref --sort=-committerdate \
@@ -589,7 +571,7 @@ EOF
 } > "$out/branches.html"
 
 {
-	render_header "tags - ${SITE_NAME}/${slug}" ""
+	render_header "tags - ${slug}" ""
 	render_repo_top "$slug" "$name" "tags" "$def_sbr" "tags" "$gh_url" "$cb_url"
 	printf '  <main class="action-tags">\n    <div class="box box-flush mt-0">\n'
 	_tag_lines=$(git -C "$bare" for-each-ref --sort=-creatordate \
@@ -689,7 +671,7 @@ while IFS=$(printf '\t') read -r did dpath; do
 	fi
 
 	{
-		render_header "files - ${SITE_NAME}/${slug}@${default_branch}" ""
+		render_header "files - ${slug}@${default_branch}" ""
 		render_repo_top "$slug" "$name" "tree" "$def_sbr" "tree" "$gh_url" "$cb_url"
 		cat <<EOF
   <main class="action-code">
@@ -773,7 +755,7 @@ grep '^[0-9]* blob ' "$tmp_tree/all_entries.txt" | while IFS= read -r line; do
 	fi
 
 	{
-		render_header "${fpath} - ${SITE_NAME}/${slug}@${default_branch}" ""
+		render_header "${fpath} - ${slug}@${default_branch}" ""
 		render_repo_top "$slug" "$name" "tree" "$def_sbr" "tree" "$gh_url" "$cb_url"
 		cat <<EOF
   <main class="action-code">
@@ -1004,12 +986,12 @@ for _cand in README.md readme.md README.MD README README.txt readme.txt; do
 done
 
 {
-	render_header "${SITE_NAME}/${slug}" ""
+		render_header "${slug}" ""
 	render_repo_top "$slug" "$name" "summary" "$def_sbr" "summary" "$gh_url" "$cb_url"
 	cat <<EOF
   <main class="action-readme">
     <div class="box summary-meta-box">
-      <div class="summary-meta-row border-b"><span class="summary-meta-key">name</span><span class="summary-meta-val">${SITE_NAME}/${esc_name}</span></div>
+      <div class="summary-meta-row border-b"><span class="summary-meta-key">name</span><span class="summary-meta-val">${esc_name}</span></div>
       <div class="summary-meta-row border-b"><span class="summary-meta-key">description</span><span class="summary-meta-val">${esc_desc}</span></div>
       <div class="summary-meta-row border-b"><span class="summary-meta-key">stars</span><span class="summary-meta-val mono">${stars_text}</span></div>
       <div class="summary-meta-row border-b"><span class="summary-meta-key">last change</span><span class="summary-meta-val mono">${last_change}</span></div>

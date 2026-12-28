@@ -54,7 +54,7 @@ total_stars=0
 while IFS="$TAB" read -r slug name desc tstars gh_stars cb_stars gh_exists cb_exists gh_url cb_url gh_clone cb_clone default_branch is_fork mirror updated; do
 	[ -z "$slug" ] && continue
 
-	if [ "$mirror" = "1" ] && [ -d "$REPOS_DIR/${slug}.git" ]; then
+	if [ "$mirror" = "1" ] && is_in_list "$name" "$MIRROR_ALLOWLIST" && [ -d "$REPOS_DIR/${slug}.git" ]; then
 		_refs=$(git -C "$REPOS_DIR/${slug}.git" show-ref 2>/dev/null | tr '\n' ';' || true)
 		_stamp="${gen_sig}|${name}|${desc}|${tstars}|${gh_stars}|${cb_stars}|${gh_url}|${cb_url}|${default_branch}|${_refs}"
 		_stamp_file="$CACHE_DIR/stamps/${slug}.stamp"
@@ -83,49 +83,44 @@ while IFS="$TAB" read -r slug name desc tstars gh_stars cb_stars gh_exists cb_ex
 done < "$REPOS_TSV"
 
 if [ "${SHOW_ONLY_MIRRORED:-1}" = "1" ]; then
-	site_stats="${generated_count} mirrored projects (${dup_count} on both forges) &middot; ${total_stars} combined stars"
-	home_stats="${generated_count} mirrored projects &middot; ${dup_count} on both forges &middot; ★ ${total_stars} total"
-	table_lead="all ${generated_count} mirrored projects ranked by combined star count (github + codeberg)."
+	site_stats="${generated_count} projects &middot; ${total_stars} stars"
+	home_stats="${generated_count} projects &middot; ${total_stars} stars"
+	table_lead="all ${generated_count} mirrored projects, ranked by stars."
 else
-	site_stats="${repo_count} repos (${generated_count} indexed with full history, ${dup_count} mirrored, ${fork_count} forks) &middot; ${total_stars} combined stars"
-	home_stats="${repo_count} projects &middot; ${generated_count} mirrored w/ full history &middot; ${dup_count} on both forges &middot; ★ ${total_stars} total"
-	table_lead="all ${repo_count} public repositories ranked by combined star count (github + codeberg)."
+	site_stats="${repo_count} repos (${generated_count} with full history, ${fork_count} forks) &middot; ${total_stars} stars"
+	home_stats="${repo_count} projects &middot; ${generated_count} with full history &middot; ${total_stars} stars"
+	table_lead="all ${repo_count} public repositories, ranked by stars."
 fi
 
 # ============================================================
-# 1. Homepage: Shrub two-column user layout (ranked by combined stars desc)
+# 1. Homepage: a short profile followed by a plain repository list
 # ============================================================
 {
 	render_header "${SITE_TITLE}" "index"
 	cat <<EOF
   <main class="action-user">
-    <div class="user-layout">
-      <section class="user-panel">
-        <div class="box user-profile-box">
-          <div class="user-profile-head">
-            <img class="user-avatar-square" src="/profile.png" alt="${SITE_NAME}">
-            <div class="user-profile-copy">
-              <p class="repo-name">${SITE_NAME}</p>
-              <div class="repo-desc">${SITE_DESC}</div>
-            </div>
-          </div>
-
-          <section class="user-bio">
-            <h1>denis gulmammadov</h1>
-            <p>i write C, Rust, and Nim. mostly kernels, compilers, and small Unix tools.</p>
-            <p>right now: <a href="/kh9/">kh9</a>, a 64-bit operating system written from scratch.</p>
-            <ul class="user-links-list">
-              <li>patches / contact: <a href="mailto:${SITE_EMAIL}">${SITE_EMAIL}</a></li>
-              <li><a href="https://github.com/${GH_USER}" rel="noopener">github.com/${GH_USER}</a></li>
-              <li><a href="https://codeberg.org/${CB_USER}" rel="noopener">codeberg.org/${CB_USER}</a></li>
-              <li><a href="https://gitlab.com/denisgulmd" rel="noopener">gitlab.com/denisgulmd</a></li>
-              <li><a href="/table/">repos</a> &middot; <a href="/commits/">commits</a> &middot; <a href="/about/">about</a></li>
-            </ul>
-          </section>
+    <section class="home-intro">
+      <div class="user-profile-head">
+        <img class="user-avatar-square" src="/profile.png" alt="${SITE_NAME}">
+        <div class="user-profile-copy">
+          <p class="repo-name">${SITE_NAME}</p>
+          <div class="repo-desc">${SITE_DESC}</div>
         </div>
-      </section>
+      </div>
+      <h1>denis gulmammadov</h1>
+      <p>i write C, Rust, and Nim. mostly kernels, compilers, and small Unix tools.</p>
+      <p>right now: <a href="/kh9/">kh9</a>, working toward a Unix-like operating system.</p>
+      <ul class="user-links-list">
+        <li>patches / contact: <a href="mailto:${SITE_EMAIL}">${SITE_EMAIL}</a></li>
+        <li><a href="https://github.com/${GH_USER}" rel="noopener">github.com/${GH_USER}</a></li>
+        <li><a href="https://gitlab.com/denisgulmd" rel="noopener">gitlab.com/denisgulmd</a></li>
+        <li><a class="os-link" href="https://9p.io/plan9/" rel="noopener"><img src="/glenda.jpg" alt="Glenda"> plan 9</a> &middot; <a href="https://www.haiku-os.org/" rel="noopener">haiku</a></li>
+        <li><a href="/table/">repos</a> &middot; <a href="/commits/">log</a> &middot; <a href="/about/">about</a></li>
+      </ul>
+    </section>
 
-      <section class="user-repos-column">
+    <section class="home-repos">
+      <h2>repositories</h2>
 EOF
 	while IFS="$TAB" read -r slug name desc tstars gh_stars cb_stars gh_exists cb_exists gh_url cb_url gh_clone cb_clone default_branch is_fork mirror updated; do
 		[ -z "$slug" ] && continue
@@ -137,41 +132,40 @@ EOF
 		fi
 		stars_text=$(format_stars_text "$tstars" "$gh_stars" "$cb_stars" "$gh_exists" "$cb_exists")
 
-		if [ "$mirror" = "1" ] && [ -d "$PUBLIC_DIR/${slug}" ]; then
+		if [ "$mirror" = "1" ] && is_in_list "$name" "$MIRROR_ALLOWLIST" && [ -d "$PUBLIC_DIR/${slug}" ]; then
 			cat <<EOF
-        <div class="box home-card home-card-single">
+		<article class="home-repo">
           <div>
             <div class="repo-head">
-              <p class="repo-name"><a href="/${slug}/">${SITE_NAME}/${esc_name}</a></p>
+              <p class="repo-name"><a href="/${slug}/">${esc_name}</a></p>
               <span class="repo-stars">${stars_text}</span>
             </div>
             <div class="repo-desc">${esc_desc}</div>
           </div>
-        </div>
+        </article>
 EOF
 		elif [ "${SHOW_ONLY_MIRRORED:-1}" != "1" ]; then
 			# Non-mirrored project: link directly to forge while keeping it ranked by stars
 			_primary_url="$gh_url"
-			[ "$_primary_url" = "-" ] && _primary_url="$cb_url"
+			[ "$_primary_url" = "-" ] && _primary_url="#"
 			_tag=""
 			[ "$is_fork" = "1" ] && _tag='<span class="repo-tag">fork</span>'
 			cat <<EOF
-        <div class="box home-card home-card-single">
+			<article class="home-repo">
           <div>
             <div class="repo-head">
-              <p class="repo-name"><a href="$(html_escape_str "$_primary_url")" rel="noopener">${SITE_NAME}/${esc_name}</a>${_tag}</p>
+              <p class="repo-name"><a href="$(html_escape_str "$_primary_url")" rel="noopener">${esc_name}</a>${_tag}</p>
               <span class="repo-stars">${stars_text}</span>
             </div>
             <div class="repo-desc">${esc_desc}</div>
           </div>
-        </div>
+        </article>
 EOF
 		fi
 	done < "$REPOS_TSV"
 
-	cat <<EOF
-      </section>
-    </div>
+		cat <<EOF
+    </section>
   </main>
 EOF
 	render_footer "$gen_at"
@@ -181,7 +175,7 @@ EOF
 # 2. Flat ranked table (/table/index.html)
 # ============================================================
 {
-	render_header "table - ${SITE_TITLE}" "table"
+	render_header "repos - ${SITE_TITLE}" "table"
 	cat <<EOF
   <main class="action-index">
     <table class="index-table">
@@ -190,7 +184,7 @@ EOF
           <th>repository</th>
           <th>description</th>
           <th>stars</th>
-          <th>forges</th>
+          <th>source</th>
           <th class="index-col-when">last change</th>
         </tr>
       </thead>
@@ -198,7 +192,7 @@ EOF
 EOF
 	while IFS="$TAB" read -r slug name desc tstars gh_stars cb_stars gh_exists cb_exists gh_url cb_url gh_clone cb_clone default_branch is_fork mirror updated; do
 		[ -z "$slug" ] && continue
-		if [ "${SHOW_ONLY_MIRRORED:-1}" = "1" ] && { [ "$mirror" != "1" ] || [ ! -d "$PUBLIC_DIR/${slug}" ]; }; then
+		if [ "${SHOW_ONLY_MIRRORED:-1}" = "1" ] && { [ "$mirror" != "1" ] || ! is_in_list "$name" "$MIRROR_ALLOWLIST" || [ ! -d "$PUBLIC_DIR/${slug}" ]; }; then
 			continue
 		fi
 		esc_name=$(html_escape_str "$name")
@@ -214,15 +208,11 @@ EOF
 			[ -n "$_sdate" ] && [ "$_sdate" != "-" ] && _last="$_sdate"
 		fi
 		_f=""
-		[ "$gh_exists" = "1" ] && _f="<a href=\"$(html_escape_str "$gh_url")\" rel=\"noopener\">gh</a>"
-		if [ "$cb_exists" = "1" ]; then
-			[ -n "$_f" ] && _f="${_f} / "
-			_f="${_f}<a href=\"$(html_escape_str "$cb_url")\" rel=\"noopener\">cb</a>"
-		fi
+		[ "$gh_exists" = "1" ] && _f="<a href=\"$(html_escape_str "$gh_url")\" rel=\"noopener\">github</a>"
 		if [ "$mirror" = "1" ] && [ -d "$PUBLIC_DIR/${slug}" ]; then
 			_nlink="<a href=\"/${slug}/\">${esc_name}</a>"
 		else
-			_pu="$gh_url"; [ "$_pu" = "-" ] && _pu="$cb_url"
+			_pu="$gh_url"; [ "$_pu" = "-" ] && _pu="#"
 			_tag_txt=""
 			[ "$is_fork" = "1" ] && _tag_txt=" <span class=\"muted text-sm\">(fork)</span>"
 			_nlink="<a href=\"$(html_escape_str "$_pu")\" rel=\"noopener\">${esc_name}</a>${_tag_txt}"
@@ -249,7 +239,7 @@ EOF
 # 3. Global recent commits (/commits/index.html)
 # ============================================================
 {
-	render_header "commits - ${SITE_TITLE}" "commits"
+	render_header "log - ${SITE_TITLE}" "commits"
 	cat <<EOF
   <main class="root-commits-shell">
     <p class="text-sm mt-0 mb"><a href="/atom.xml">atom.xml</a></p>
@@ -261,7 +251,7 @@ EOF
 		cat <<EOF
       <div class="summary-commit-row border-b">
         <div class="flex items-center gap mb text-sm flex-wrap">
-          <a class="font-bold" href="/${cslug}/">${SITE_NAME}/$(html_escape_str "$cname")</a>
+          <a class="font-bold" href="/${cslug}/">$(html_escape_str "$cname")</a>
           <a class="mono" href="/${cslug}/commits/${csha}.html">${cshort}</a>
           <span>$(html_escape_str "$cauth") &middot; ${cdate}</span>
         </div>
@@ -280,17 +270,16 @@ EOF
 # 4. About page (/about/index.html)
 # ============================================================
 {
-	render_header "about - ${SITE_TITLE}" "about"
+	render_header "contact - ${SITE_TITLE}" "about"
 	cat <<EOF
   <main class="action-index">
     <div class="box root-about-box">
-      <h1>about</h1>
+      <h1>contact</h1>
       <p>i write C, Rust, and Nim. mostly kernels, compilers, and small Unix tools.</p>
       <h2>links</h2>
       <ul>
         <li><a href="mailto:${SITE_EMAIL}">${SITE_EMAIL}</a> (patches / contact)</li>
         <li><a href="https://github.com/${GH_USER}" rel="noopener">github.com/${GH_USER}</a></li>
-        <li><a href="https://codeberg.org/${CB_USER}" rel="noopener">codeberg.org/${CB_USER}</a></li>
         <li><a href="https://gitlab.com/denisgulmd" rel="noopener">gitlab.com/denisgulmd</a></li>
         <li><a href="/commits/">recent commits</a></li>
       </ul>

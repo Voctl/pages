@@ -1,6 +1,6 @@
 /*
  *    (\(\
- *   ( -.-)   voctl.codeberg.page
+ *   ( -.-)   voctl.pages.dev
  *   o_(")(")
  */
 

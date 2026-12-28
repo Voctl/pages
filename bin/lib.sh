@@ -69,11 +69,6 @@ render_header() {
 	esac
 	cat <<EOF
 <!doctype html>
-<!--
-   (\(\
-  ( -.-)   glenda says: less abstraction, more understanding.
-  o_(")(")
--->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -88,13 +83,13 @@ render_header() {
   <header id="header">
     <div class="root-header-shell">
       <div id="got_link">
-        <a class="brand" href="/">${SITE_NAME}<span class="brand-sub">/src</span></a>
+        <a class="brand" href="/">${SITE_NAME}</a>
       </div>
       <nav class="root-nav-tabs">
         <a${_c_idx} href="/">index</a>
         <a${_c_tbl} href="/table/">repos</a>
-        <a${_c_com} href="/commits/">commits</a>
-        <a${_c_abt} href="/about/">about</a>
+        <a${_c_com} href="/commits/">log</a>
+		<a${_c_abt} href="/about/">about</a>
       </nav>
     </div>
   </header>
@@ -102,15 +97,7 @@ EOF
 }
 
 render_footer() {
-	_gen_at="${1:-$(date -u '+%Y-%m-%d %H:%M UTC')}"
-	_extra="${2:-}"
-	printf '  <footer id="site_owner_wrapper">\n'
-	if [ -n "$_extra" ]; then
-		printf '    <p id="site_owner" class="muted">%s</p>\n' "$_extra"
-	fi
 	cat <<EOF
-    <p id="site_owner" class="muted">updated ${_gen_at}</p>
-  </footer>
 </body>
 </html>
 EOF
@@ -143,9 +130,6 @@ render_repo_top() {
 	if [ "$_gh_url" != "-" ] && [ -n "$_gh_url" ]; then
 		_forge_links="${_forge_links}<a href=\"$(html_escape_str "$_gh_url")\" rel=\"noopener\">github</a>"
 	fi
-	if [ "$_cb_url" != "-" ] && [ -n "$_cb_url" ]; then
-		_forge_links="${_forge_links}<a href=\"$(html_escape_str "$_cb_url")\" rel=\"noopener\">codeberg</a>"
-	fi
 
 	cat <<EOF
   <nav id="site_path">
@@ -172,16 +156,10 @@ EOF
 format_stars_text() {
 	# args: total gh_stars cb_stars gh_exists cb_exists
 	_tot="$1"
-	_ghs="$2"
-	_cbs="$3"
-	_ghe="$4"
-	_cbe="$5"
-	if [ "$_ghe" = "1" ] && [ "$_cbe" = "1" ]; then
-		printf '%s (%s+%s)' "$_tot" "$_ghs" "$_cbs"
-	elif [ "$_ghe" = "1" ]; then
-		printf '%s (gh)' "$_tot"
+	if [ "$_tot" = "1" ]; then
+		printf '1 star'
 	else
-		printf '%s (cb)' "$_tot"
+		printf '%s stars' "$_tot"
 	fi
 }
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://voctl.codeberg.page/atom.xml
+Sitemap: https://voctl.pages.dev/atom.xml
