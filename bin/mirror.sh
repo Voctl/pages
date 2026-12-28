@@ -229,7 +229,11 @@ while IFS="$TAB" read -r slug name desc total_stars gh_stars cb_stars gh_exists 
 			echo "[fetch] $name ($src_url)"
 			# Ensure origin points to the canonical upstream URL
 			git -C "$bare" remote set-url origin "$src_url"
-			if git -C "$bare" fetch --prune --quiet origin '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'; then
+			if timeout 180 git -c http.connectTimeout=15 \
+				-c http.lowSpeedLimit=1 \
+				-c http.lowSpeedTime=20 \
+				-C "$bare" fetch --prune --quiet origin \
+				'+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'; then
 				# Update HEAD to default branch if present
 				if git -C "$bare" show-ref --verify --quiet "refs/heads/${default_branch}"; then
 					git -C "$bare" symbolic-ref HEAD "refs/heads/${default_branch}"
@@ -243,7 +247,10 @@ while IFS="$TAB" read -r slug name desc total_stars gh_stars cb_stars gh_exists 
 			fi
 		else
 			echo "[clone] $name ($src_url)"
-			if git clone --bare --quiet "$src_url" "$bare"; then
+			if timeout 180 git -c http.connectTimeout=15 \
+				-c http.lowSpeedLimit=1 \
+				-c http.lowSpeedTime=20 \
+				clone --bare --quiet "$src_url" "$bare"; then
 				git -C "$bare" config remote.origin.fetch '+refs/heads/*:refs/heads/*'
 				if git -C "$bare" show-ref --verify --quiet "refs/heads/${default_branch}"; then
 					git -C "$bare" symbolic-ref HEAD "refs/heads/${default_branch}"
