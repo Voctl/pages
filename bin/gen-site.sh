@@ -3,7 +3,7 @@
 #   /index.html         (Shrub two-column profile + ranked repository cards)
 #   /table/index.html   (flat ranked repository table)
 #   /commits/index.html (global recent commits feed)
-#   /about/index.html   (bio, links, badges, mirroring note)
+#   /about/index.html   (bio and links)
 #   /<slug>/...         (complete static repo pages via bin/gen-repo.sh)
 set -eu
 
@@ -112,14 +112,14 @@ fi
 
           <section class="user-bio">
             <h1>denis gulmammadov</h1>
-            <p>i am a 16-year-old software developer from azerbaijan. i work on operating systems, low-level software, compilers and math, mostly in c with some rust and nim.</p>
-            <p>currently working on <a href="/kh9/">kh9</a>, a 64-bit operating system written from scratch, plus small compilers, tools and math projects.</p>
+            <p>i write C, Rust, and Nim. mostly kernels, compilers, and small Unix tools.</p>
+            <p>right now: <a href="/kh9/">kh9</a>, a 64-bit operating system written from scratch.</p>
             <ul class="user-links-list">
               <li>patches / contact: <a href="mailto:${SITE_EMAIL}">${SITE_EMAIL}</a></li>
               <li><a href="https://github.com/${GH_USER}" rel="noopener">github.com/${GH_USER}</a></li>
               <li><a href="https://codeberg.org/${CB_USER}" rel="noopener">codeberg.org/${CB_USER}</a></li>
               <li><a href="https://gitlab.com/denisgulmd" rel="noopener">gitlab.com/denisgulmd</a></li>
-              <li><a href="/table/">table</a> &middot; <a href="/commits/">commits</a> &middot; <a href="/atom.xml">atom</a> &middot; <a href="/about/">about</a></li>
+              <li><a href="/table/">repos</a> &middot; <a href="/commits/">commits</a> &middot; <a href="/about/">about</a></li>
             </ul>
           </section>
         </div>
@@ -285,30 +285,17 @@ EOF
   <main class="action-index">
     <div class="box root-about-box">
       <h1>about</h1>
-      <p>denis gulmammadov, azerbaijan. i work on operating systems, compilers, and low-level software, mostly in c.</p>
+      <p>i write C, Rust, and Nim. mostly kernels, compilers, and small Unix tools.</p>
       <h2>links</h2>
       <ul>
         <li><a href="mailto:${SITE_EMAIL}">${SITE_EMAIL}</a> (patches / contact)</li>
         <li><a href="https://github.com/${GH_USER}" rel="noopener">github.com/${GH_USER}</a></li>
         <li><a href="https://codeberg.org/${CB_USER}" rel="noopener">codeberg.org/${CB_USER}</a></li>
         <li><a href="https://gitlab.com/denisgulmd" rel="noopener">gitlab.com/denisgulmd</a></li>
-        <li><a href="/atom.xml">atom.xml</a></li>
+        <li><a href="/commits/">recent commits</a></li>
       </ul>
       <h2>this site</h2>
-      <p>static html/css generated with POSIX <code>sh</code>, <code>git</code>, <code>make</code>, <code>awk</code>, <code>curl</code>, and <code>jq</code>. zero javascript.</p>
-      <p>mirrored projects (<code>$(printf '%s' "$MIRROR_ALLOWLIST" | tr '[:upper:]' '[:lower:]')</code>) keep full git history, branches, tags, and commit diffs, ranked by combined github + codeberg stars.</p>
-      <div class="badges-row">
-        <a href="https://www.openbsd.org/" rel="noopener"><img src="/badges/openbsd.gif" width="88" height="31" alt="OpenBSD"></a>
-        <a href="https://www.freebsd.org/" rel="noopener"><img src="/badges/freebsd.gif" width="88" height="31" alt="FreeBSD"></a>
-        <a href="https://www.netbsd.org/" rel="noopener"><img src="/badges/netbsd.gif" width="88" height="31" alt="NetBSD"></a>
-        <a href="https://9front.org/" rel="noopener"><img src="/badges/9front.gif" width="88" height="31" alt="9front"></a>
-        <a href="https://www.haiku-os.org/" rel="noopener"><img src="/badges/haiku-beos.gif" width="88" height="31" alt="Haiku / BeOS"></a>
-        <a href="https://www.gnu.org/software/emacs/" rel="noopener"><img src="/badges/emacs.gif" width="88" height="31" alt="GNU Emacs"></a>
-        <a href="https://riscv.org/" rel="noopener"><img src="/badges/riscv.gif" width="88" height="31" alt="RISC-V"></a>
-        <a href="https://github.com/${GH_USER}" rel="noopener"><img src="/badges/github.gif" width="88" height="31" alt="GitHub"></a>
-        <a href="https://gitlab.com/denisgulmd" rel="noopener"><img src="/badges/gitlab.gif" width="88" height="31" alt="GitLab"></a>
-        <img src="/badges/anybrowser.gif" width="88" height="31" alt="Best viewed with any browser">
-      </div>
+      <p>plain HTML and CSS, generated from bare git repositories with sh.</p>
     </div>
   </main>
 EOF

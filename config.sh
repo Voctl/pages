@@ -4,10 +4,9 @@ GH_USER="${GH_USER:-Voctl}"
 CB_USER="${CB_USER:-voctl}"
 SITE_NAME="${SITE_NAME:-voctl}"
 SITE_TITLE="${SITE_TITLE:-voctl}"
-SITE_DESC="${SITE_DESC:-systems programming, operating systems, low-level software}"
+SITE_DESC="${SITE_DESC:-c, unix tools, and operating systems}"
 SITE_URL="${SITE_URL:-https://voctl.codeberg.page}"
 SITE_EMAIL="${SITE_EMAIL:-denisgulmd@proton.me}"
-SITE_FOOTER="${SITE_FOOTER:-powered by git, awk & sh}"
 
 # Repos never overwritten on Codeberg by mirror.sh (space-separated, case-insensitive)
 EXCLUDE_REPOS="${EXCLUDE_REPOS:-pages}"

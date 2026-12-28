@@ -92,7 +92,7 @@ render_header() {
       </div>
       <nav class="root-nav-tabs">
         <a${_c_idx} href="/">index</a>
-        <a${_c_tbl} href="/table/">table</a>
+        <a${_c_tbl} href="/table/">repos</a>
         <a${_c_com} href="/commits/">commits</a>
         <a${_c_abt} href="/about/">about</a>
       </nav>
@@ -104,16 +104,12 @@ EOF
 render_footer() {
 	_gen_at="${1:-$(date -u '+%Y-%m-%d %H:%M UTC')}"
 	_extra="${2:-}"
-	cat <<EOF
-  <footer id="site_owner_wrapper">
-    <p id="site_owner">${SITE_FOOTER}</p>
-EOF
+	printf '  <footer id="site_owner_wrapper">\n'
 	if [ -n "$_extra" ]; then
 		printf '    <p id="site_owner" class="muted">%s</p>\n' "$_extra"
 	fi
 	cat <<EOF
     <p id="site_owner" class="muted">updated ${_gen_at}</p>
-    <p class="glenda-wrap"><a class="glenda-link" href="https://9p.io/plan9/glenda.html" title="glenda, the plan 9 bunny" rel="noopener"><img class="glenda-egg" src="/glenda.jpg" alt="glenda"></a><a class="pi-egg" href="/humans.txt" title="π">&pi;</a></p>
   </footer>
 </body>
 </html>
