@@ -41,9 +41,15 @@ git_cb() {
 	shift
 	_b64=$(printf '%s:%s' "$CB_USER" "$CODEBERG_TOKEN" | base64 | tr -d '\r\n')
 	GIT_TERMINAL_PROMPT=0 \
-	GIT_CONFIG_COUNT=1 \
+	GIT_CONFIG_COUNT=4 \
 	GIT_CONFIG_KEY_0="http.https://codeberg.org/.extraheader" \
 	GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${_b64}" \
+	GIT_CONFIG_KEY_1="http.connectTimeout" \
+	GIT_CONFIG_VALUE_1="15" \
+	GIT_CONFIG_KEY_2="http.lowSpeedLimit" \
+	GIT_CONFIG_VALUE_2="1" \
+	GIT_CONFIG_KEY_3="http.lowSpeedTime" \
+	GIT_CONFIG_VALUE_3="20" \
 	git -C "$_repo_dir" "$@"
 }
 
@@ -149,7 +155,10 @@ cb_verify_no_diverged_commits() {
 	[ "$_cb_empty" = "true" ] && return 0
 
 	# Fetch Codeberg branches and tags into temporary namespaces to inspect ancestry
-	git -C "$_bare" fetch --no-tags --quiet "$_cb_url" \
+	git -c http.connectTimeout=15 \
+		-c http.lowSpeedLimit=1 \
+		-c http.lowSpeedTime=20 \
+		-C "$_bare" fetch --no-tags --quiet "$_cb_url" \
 		'+refs/heads/*:refs/cb-check/heads/*' \
 		'+refs/tags/*:refs/cb-check/tags/*' 2>/dev/null || return 1
 	_bad=0
