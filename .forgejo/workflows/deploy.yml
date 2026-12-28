@@ -1,4 +1,4 @@
-name: Mirror, Build and Deploy
+name: deploy
 
 on:
   push:
@@ -37,7 +37,7 @@ jobs:
         uses: https://codeberg.org/git-pages/action@v2
         with:
           site: https://voctl.codeberg.page/
-          token: ${{ forgejo.token }}
+          token: ${{ forge.token }}
           source: public/
           pretty-urls: false
           strict: true
