@@ -36,7 +36,7 @@ for _d in "$PUBLIC_DIR"/*; do
 	[ -d "$_d" ] || continue
 	_bn=$(basename -- "$_d")
 	case "$_bn" in
-		table|commits|about|badges|fonts) continue ;;
+		table|commits|about|badges) continue ;;
 	esac
 	if ! is_in_list "$_bn" "$MIRROR_ALLOWLIST"; then
 		rm -rf "$_d" "$CACHE_DIR/stamps/${_bn}.stamp" "$CACHE_DIR/global_commits/${_bn}.tsv" "$CACHE_DIR/repo_stats/${_bn}.tsv"

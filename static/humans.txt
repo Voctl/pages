@@ -8,5 +8,5 @@ author:   denis gulmammadov (voctl)
 location: azerbaijan
 stack:    POSIX sh, git, make, awk, curl, jq, plain html/css
 js:       0 bytes
-fonts:    EB Garamond + IBM Plex Mono (self-hosted)
+fonts:    system serif + monospace (no webfonts)
 design:   modeled after srcdump.net/shrub
